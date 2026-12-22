@@ -1,34 +1,18 @@
-# DifAi — Legal Tech Landing Page
+# DifAi — Practice Management Built for Indian Advocates
 
-Landing page for **DifAi** (*A product by Sirah Digitals*), practice management built for Indian advocates in a pure matte black (`#0A0A0A`) high-contrast monochrome aesthetic.
+Single-page monochrome landing website for **DifAi** (*A Product by Sirah Digitals*), built for Indian advocates and litigation chambers.
 
-## Highlights
+## Sections
 
-- **Architectural Court Blueprint & Balanced Scales**: Full-width SVG blueprint background with classical pediment gap framing the Sirah Arrow emblem and subtle cursor-responsive balance beam.
-- **Official DifAi Identity**: Geometric shield monogram featuring a negative-space **D** and **8-point star**, paired with `A PRODUCT BY SIRAH DIGITALS`.
-- **Active Legal Drafting Workflow**: Interactive hero matter deck featuring:
-  - Criminal Bail Application (`Sec 438 CrPC` / `BNSS §482`) — *State vs. Ramesh Kumar*
-  - Civil Writ Petition (`Article 226`) — *K. Srinivasan vs. State of Tamil Nadu*
-  - Notice of Motion (`Interim Relief`) — *M/S Sterling Infra vs. Union of India*
-- **Interactive Drafting Studio (`#drafting`)**: Indian-format pleading preview with CrPC + BNSS statute toggle, inline clause insertion, copy-to-clipboard, and print-ready PDF stylesheet.
-- **Cases & Cause List (`#cases`)**: Searchable, forum-filterable docket table with live brief inspector.
-- **The Chamber (`#chamber`)**: Bento overview of roles & redline review, morning board alerts, GST-ready fee ledger (`SAC 9982`), and encrypted vault architecture.
-- **Pricing (`#pricing`) & FAQ (`#faq`)**: Monthly/annual billing toggle starting at **₹699/month + GST**, smooth accordion FAQ, and accessible modals for *Sign in*, *Get Started*, and *Book Live Demo*.
+1. **Hero (`#top`)** — Sirah Digitals emblem, positioning headline, `Start Chamber Trial`, and `Try Sample Draft`.
+2. **Advocate Challenges (`#challenges`)** — Contrasts generic global tools with Indian chamber realities (causelist churn, adjournments, Indian court formats).
+3. **Connected Workspace (`#workspace`)** — Unified matter files, drafting, research, and GST-ready billing.
+4. **Interactive Drafting Showcase (`#drafting`)** — Tabbed legal draft preview (`Criminal Bail Application`, `Writ Petition`, `Notice of Motion`) with inline editing, verified citation drawer, and PDF export preview.
+5. **Legal Workflow (`#workflow`)** — 3-step flow: Select Template → Verify Citations → Export & Track.
+6. **Trust & Reliability (`#trust`)** — Central/state statute checks, traceable citations, chamber privacy, and document-first ergonomics.
+7. **Pricing (`#pricing`)** — Single transparent chamber plan at **₹699/month + GST** with a 14-day chamber trial and no setup fee.
+8. **FAQ & Final CTA (`#faq`)** — Accessible accordion FAQs, final trial bar, and minimal footer.
 
-## Tech Stack
+## Deployment
 
-Zero-build static site — works directly by opening `index.html` or deploying on GitHub Pages, Vercel, or Netlify:
-
-- `index.html` — Semantic HTML5 structure and SVG architectural assets
-- `style.css` — Self-contained monochrome design system, responsive layout, and print stylesheet
-- `app.js` — Interactive drafting studio, case ledger filtering, billing toggle, FAQ accordion, and modals
-
-## Local Preview
-
-Open `index.html` in any modern browser, or serve locally:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+Zero-build static site — deploys directly on Vercel, Netlify, or GitHub Pages from the repository root (`index.html`, `style.css`, `app.js`, `assets/`).

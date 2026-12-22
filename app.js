@@ -1,663 +1,667 @@
-/* =========================================================
-   DifAi — Interactive Workflows, Drafting Studio & UI State
-   A Product by Sirah Digitals
-   ========================================================= */
+/* ==========================================================================
+   DifAi — Interactive Showcase & Chamber Trial Logic
+   Zero dependencies • Accessible keyboard & ARIA support
+   ========================================================================== */
 
 (() => {
   'use strict';
 
-  /* ---------- Legal Draft Templates ---------- */
-  const DRAFTS = {
+  /* ------------------------------------------------------------------------
+     1. Legal Draft Templates (Indian-format showcase data)
+     ------------------------------------------------------------------------ */
+  const TEMPLATES = {
     bail: {
-      file: 'bail_app_ramesh_kumar_v2.dif',
-      court: 'IN THE HIGH COURT OF JUDICATURE AT MADRAS',
-      jurisdiction: '(Criminal Original Jurisdiction)',
-      caseNo: 'Crl. O.P. No. _____ of 2026',
-      petitioner: 'Ramesh Kumar',
-      petitionerRole: '… Petitioner / Accused',
-      respondent: 'State of Tamil Nadu',
-      respondentRole: '… Respondent (Rep. by Inspector of Police)',
-      headingLegacy: 'APPLICATION FOR ANTICIPATORY BAIL UNDER SECTION 438 OF THE CODE OF CRIMINAL PROCEDURE, 1973',
-      headingEq: '(Corresponding to Section 482, Bharatiya Nagarik Suraksha Sanhita, 2023)',
-      citation: 'REF: AIR 2024 SC 1142 · STATUTORY CHECK PASSED',
-      paragraphs: [
-        '1. That the Petitioner respectfully submits that he is a law-abiding citizen residing permanently at Chennai and has been falsely implicated in the present First Information Report arising out of a purely civil contractual dispute.',
-        '2. That the Petitioner has deep roots in society, holds no prior criminal antecedents, and undertakes to cooperate fully with the investigating officer as and when directed by this Hon’ble Court.',
-        '3. That custodial interrogation is neither warranted nor necessary as the material documents relied upon by the complainant are already in the possession of the Respondent agency.'
+      tabId: 'tab-bail',
+      courtHeader: 'IN THE HIGH COURT OF JUDICATURE AT MADRAS\n(Criminal Miscellaneous Jurisdiction)',
+      caseNo: 'Crl. O.P. No. 14288 of 2026',
+      petitioner: 'Ramesh Kumar, S/o V. Subramanian',
+      respondent: 'State, rep. by The Inspector of Police, Central Crime Branch',
+      subject: 'Application for Anticipatory Bail under Section 482 BNSS (Sec. 438 CrPC)',
+      citationPill: 'Verified: AIR 2024 SC 1142',
+      tags: ['BNSS §482', 'CrPC §438', 'High Court'],
+      readiness: 98,
+      statusText: '98% Ready • Auto-Drafting Complete',
+      forum: 'High Court',
+      statute: 'BNSS §482 / CrPC §438',
+      body:
+        '1. The Petitioner respectfully submits that he is innocent of the offences alleged in Crime No. 214 of 2026 and has been falsely implicated following a commercial dispute that is predominantly civil in nature.\n\n' +
+        '2. The Petitioner holds deep roots in society, is a permanent resident within the jurisdiction of this Hon’ble Court, and has fully cooperated with prior notices issued by the investigating agency. No custodial interrogation is warranted as the relevant documents are already in the custody of the Respondent.\n\n' +
+        '3. Reliance is placed on the settled principles governing pre-arrest bail (AIR 2024 SC 1142), affirming that personal liberty shall not be curtailed where the Applicant undertakes to abide by conditions imposed under law.',
+      citations: [
+        {
+          ref: 'AIR 2024 SC 1142',
+          caseName: 'Principles on Anticipatory Bail & Personal Liberty',
+          court: 'Supreme Court of India • Sample Verified Citation',
+          ratio: 'Reiterates that arrest should be the exception where documentary evidence is secured and the applicant cooperates with investigation.'
+        },
+        {
+          ref: 'BNSS §482 / CrPC §438',
+          caseName: 'Direction for Grant of Bail to Person Apprehending Arrest',
+          court: 'Central Statute Mapping • Parallel Provision',
+          ratio: 'Maps legacy Section 438 of the Code of Criminal Procedure, 1973 to Section 482 of the Bharatiya Nagarik Suraksha Sanhita, 2023.'
+        },
+        {
+          ref: 'Constitution Art. 21',
+          caseName: 'Protection of Life and Personal Liberty',
+          court: 'Constitutional Mandate',
+          ratio: 'Anchors procedural fairness and proportionality in matters impacting pre-trial deprivation of liberty.'
+        }
       ]
     },
     writ: {
-      file: 'writ_petition_srinivasan_226.dif',
-      court: 'IN THE HIGH COURT OF JUDICATURE AT MADRAS',
-      jurisdiction: '(Special Original Jurisdiction · Division Bench)',
-      caseNo: 'W.P. No. 14892 of 2026',
-      petitioner: 'K. Srinivasan',
-      petitionerRole: '… Petitioner',
-      respondent: 'The State of Tamil Nadu & Ors.',
-      respondentRole: '… Respondents',
-      headingLegacy: 'WRIT PETITION UNDER ARTICLE 226 OF THE CONSTITUTION OF INDIA',
-      headingEq: '(Seeking a Writ of Certiorarified Mandamus · Calling for records)',
-      citation: 'REF: CONSTITUTION OF INDIA, ART. 226 · NATURAL JUSTICE REVIEW',
-      paragraphs: [
-        '1. That the Petitioner invokes the extraordinary writ jurisdiction of this Hon’ble Court assailing the impugned order passed without issuing prior show-cause notice or affording an opportunity of personal hearing.',
-        '2. That the impugned action is arbitrary, ultra vires the parent statute, and violative of Articles 14 and 19(1)(g) of the Constitution of India.',
-        '3. That the Petitioner has no equally efficacious alternative statutory remedy available in the peculiar facts and circumstances of the present case.'
+      tabId: 'tab-writ',
+      courtHeader: 'IN THE HIGH COURT OF JUDICATURE AT MADRAS\n(Special Original Jurisdiction)',
+      caseNo: 'W.P. No. 28904 of 2026',
+      petitioner: 'K. Srinivasan, Proprietor — Cauvery Exports',
+      respondent: 'State of Tamil Nadu & The Commissioner of Commercial Taxes',
+      subject: 'Writ Petition under Article 226 of the Constitution of India for Mandamus',
+      citationPill: 'Verified: (2023) 14 SCC 421',
+      tags: ['Article 226', 'CGST Act §54', 'High Court'],
+      readiness: 96,
+      statusText: '96% Ready • Auto-Drafting Complete',
+      forum: 'High Court',
+      statute: 'Constitution Art. 226',
+      body:
+        '1. The Petitioner invokes the extraordinary jurisdiction of this Hon’ble Court under Article 226 seeking a Writ of Mandamus directing the Respondents to process the uncontested statutory refund claim pending beyond the prescribed timeline.\n\n' +
+        '2. Despite repeated written representations accompanied by audited reconciliation statements and GSTR-2B filings, no reasoned order has been passed, resulting in severe working-capital prejudice to the Petitioner.\n\n' +
+        '3. Where statutory authorities fail to act within the mandatory timeframe, judicial review is maintainable notwithstanding an alternate remedy, consistent with settled constitutional precedent.',
+      citations: [
+        {
+          ref: '(2023) 14 SCC 421',
+          caseName: 'Maintainability of Writ for Statutory Refund Delays',
+          court: 'Supreme Court of India • Sample Verified Citation',
+          ratio: 'Confirms writ jurisdiction is exercisable where statutory authorities withhold reasoned adjudication beyond prescribed periods.'
+        },
+        {
+          ref: 'Constitution Art. 226',
+          caseName: 'Power of High Courts to Issue Certain Writs',
+          court: 'Constitutional Provision',
+          ratio: 'Empowers High Courts to enforce fundamental and legal rights through mandamus, certiorari, or prohibition.'
+        },
+        {
+          ref: 'CGST Act §54(7)',
+          caseName: 'Time Limit for Issuance of Refund Order',
+          court: 'Central Goods & Services Tax Act, 2017',
+          ratio: 'Requires the proper officer to pass an order within sixty days from receipt of a complete refund application.'
+        }
       ]
     },
     motion: {
-      file: 'notice_of_motion_sterling_infra.dif',
-      court: 'IN THE COMMERCIAL COURT NO. 4',
-      jurisdiction: '(Commercial Division · Interim Relief)',
-      caseNo: 'Comm. Suit No. 304 of 2026',
-      petitioner: 'M/S Sterling Infra Pvt. Ltd.',
-      petitionerRole: '… Plaintiff / Applicant',
+      tabId: 'tab-motion',
+      courtHeader: 'IN THE HIGH COURT OF JUDICATURE AT BOMBAY\n(Ordinary Original Civil Jurisdiction)',
+      caseNo: 'Notice of Motion (L) No. 9812 of 2026 in Comm. Suit No. 412 of 2026',
+      petitioner: 'Sterling Infra Developers Pvt. Ltd.',
       respondent: 'Union of India & Anr.',
-      respondentRole: '… Defendants / Respondents',
-      headingLegacy: 'NOTICE OF MOTION FOR AD-INTERIM RELIEF UNDER ORDER XXXIX RULES 1 & 2 CPC',
-      headingEq: '(Read with Section 151 CPC & Commercial Courts Act, 2015)',
-      citation: 'REF: ORDER XXXIX R.1 & 2 CPC · BALANCE OF CONVENIENCE SET',
-      paragraphs: [
-        '1. TAKE NOTICE that the Plaintiff above named will move this Hon’ble Court for an urgent order restraining the Respondents from invoking the performance bank guarantee pending adjudication of the underlying dispute.',
-        '2. The Plaintiff has established a strong prima facie case on record through contemporaneous project completion certificates and undisputed milestone correspondence.',
-        '3. The balance of convenience lies wholly in favour of granting interim protection; refusal thereof would occasion irreparable commercial injury.'
-      ]
-    },
-    notice: {
-      file: 'legal_notice_sec138_ni_act.dif',
-      court: 'ADVOCATE CHAMBER · STATUTORY DEMAND NOTICE',
-      jurisdiction: '(By Registered Post A.D. & Email)',
-      caseNo: 'Ref: DIF / LN / 2026 / 0419',
-      petitioner: 'Our Client (Payee)',
-      petitionerRole: '… Through Counsel',
-      respondent: 'The Authorized Signatory (Drawer)',
-      respondentRole: '… Addressee',
-      headingLegacy: 'STATUTORY DEMAND NOTICE UNDER SECTION 138(b) OF THE NEGOTIABLE INSTRUMENTS ACT, 1881',
-      headingEq: '(15-Day Statutory Payment Period from Date of Receipt)',
-      citation: 'REF: SEC. 138 & 141 NI ACT, 1881 · LIMITATION TRACKED',
-      paragraphs: [
-        '1. Under instructions from our Client, we hereby issue this statutory demand notice regarding the dishonour of the cheque issued toward discharge of a legally enforceable debt and liability.',
-        '2. The said instrument was returned unpaid by the banker with the memo endorsing insufficient funds, which fact was intimated within the statutory presentation window.',
-        '3. You are hereby called upon to remit the cheque amount in full within fifteen (15) days from the receipt of this notice, failing which appropriate criminal proceedings shall be initiated.'
+      subject: 'Notice of Motion for Urgent Ad-Interim Injunctive Relief',
+      citationPill: 'Verified: 2024 SCC OnLine Bom 1892',
+      tags: ['CPC Order XXXIX', 'Interim Relief', 'Commercial Div.'],
+      readiness: 99,
+      statusText: '99% Ready • Auto-Drafting Complete',
+      forum: 'High Court (Commercial)',
+      statute: 'CPC Order XXXIX R.1 & 2',
+      body:
+        'TAKE NOTICE that this Hon’ble Court will be moved on the 24th day of December 2026 at 10:30 a.m. in the forenoon or so soon thereafter as Counsel may be heard for an order of ad-interim injunction.\n\n' +
+        '1. Pending the hearing and final disposal of the Commercial Suit, the Defendants be restrained from invoking Performance Bank Guarantee No. PBG/2025/8841 without completing the joint measurement protocol recorded in the contract.\n\n' +
+        '2. The Applicant establishes a strong prima facie case, balance of convenience in its favour, and irreparable financial harm incapable of adequate compensation unless urgent status quo is preserved.',
+      citations: [
+        {
+          ref: '2024 SCC OnLine Bom 1892',
+          caseName: 'Special Equities & Bank Guarantee Injunctions',
+          court: 'Bombay High Court • Sample Verified Citation',
+          ratio: 'Outlines the threshold for interim restraint where special equities and irretrievable injustice are prima facie demonstrated.'
+        },
+        {
+          ref: 'CPC Order XXXIX Rules 1 & 2',
+          caseName: 'Temporary Injunctions and Interlocutory Orders',
+          court: 'Code of Civil Procedure, 1908',
+          ratio: 'Establishes the tripartite test: prima facie case, balance of convenience, and irreparable injury.'
+        },
+        {
+          ref: 'Commercial Courts Act §12A',
+          caseName: 'Urgent Interim Relief Exemption',
+          court: 'Commercial Courts Act, 2015',
+          ratio: 'Exempts suits contemplating urgent interim relief from mandatory pre-institution mediation.'
+        }
       ]
     }
   };
 
-  const CLAUSES = {
-    jurisdiction: 'Jurisdiction: That the cause of action arose substantially within the territorial jurisdiction of this Hon’ble Court, and therefore this Hon’ble Court is competent to entertain and adjudicate the present proceeding.',
-    limitation: 'Limitation: That the present application / petition is filed well within the statutory period of limitation prescribed under law, and no unexplained delay is attributable to the Applicant.',
-    prayer: 'Interim Prayer: Pending final disposal of the main proceeding, it is humbly prayed that this Hon’ble Court be pleased to grant an ad-interim order protecting the status quo in the interest of justice.',
-    verification: 'Verification: Verified at Chennai on this 22nd day of December, 2026 that the contents of paragraphs 1 to 3 above are true to my knowledge and legal advice believed to be true.'
-  };
-
-  /* ---------- Cause List & Cases Data ---------- */
-  const CASES = [
-    {
-      docket: 'CRL.OP 8821/26',
-      title: 'State vs. Ramesh Kumar',
-      subtitle: 'Anticipatory Bail · Sec 438 CrPC / §482 BNSS',
-      forum: 'High Court',
-      courtName: 'High Court of Madras',
-      nextDate: '24 Dec 2026',
-      stage: 'Draft #2 Ready',
-      bench: 'Single Bench · Court Hall 09',
-      counsel: 'Adv. K. Meenakshi',
-      note: 'Final citation cross-check completed (AIR 2024 SC 1142). Awaiting signed vakalatnama scan from client before e-filing.'
-    },
-    {
-      docket: 'WP 14892/26',
-      title: 'K. Srinivasan vs. State of Tamil Nadu',
-      subtitle: 'Civil Writ Petition · Article 226',
-      forum: 'High Court',
-      courtName: 'Madras High Court',
-      nextDate: '29 Dec 2026',
-      stage: 'Admission List',
-      bench: 'Division Bench · Court Hall 02',
-      counsel: 'Adv. S. Arvind',
-      note: 'Impugned order annexed as P-3. Prepare brief 2-page note on violation of audi alteram partem for admission hearing.'
-    },
-    {
-      docket: 'COMM 304/26',
-      title: 'M/S Sterling Infra vs. Union of India',
-      subtitle: 'Notice of Motion · Interim Relief',
-      forum: 'Commercial',
-      courtName: 'Commercial Court No. 4',
-      nextDate: '06 Jan 2027',
-      stage: 'Urgent Motion',
-      bench: 'Commercial Division',
-      counsel: 'Adv. K. Meenakshi',
-      note: 'Bank guarantee correspondence compiled chronologically. Confirm caveats filed by respondent ministry before mention.'
-    },
-    {
-      docket: 'SLP(C) 2210/26',
-      title: 'Arunachalam Exports vs. Asst. Commissioner',
-      subtitle: 'Special Leave Petition · Article 136',
-      forum: 'Supreme Court',
-      courtName: 'Supreme Court of India',
-      nextDate: '12 Jan 2027',
-      stage: 'Notice Issued',
-      bench: 'Bench II · New Delhi',
-      counsel: 'AoR V. Raghavan',
-      note: 'Counter-affidavit awaited within four weeks. Coordinate with briefing counsel in Chennai for convenience compilation.'
-    },
-    {
-      docket: 'CS(COMM) 91/26',
-      title: 'Deccan Logistics vs. Port Logistics Ltd.',
-      subtitle: 'Arbitral Award Challenge · Sec 34',
-      forum: 'Commercial',
-      courtName: 'Bombay High Court (Comm.)',
-      nextDate: '18 Jan 2027',
-      stage: 'Arguments',
-      bench: 'Single Bench · Court Hall 14',
-      counsel: 'Adv. N. Deshmukh',
-      note: 'Written submissions capped at 10 pages per direction dated 04.12.2026. Finalize interest computation table.'
-    }
-  ];
-
-  /* ---------- Utility Toast ---------- */
-  const toastEl = document.getElementById('toast');
+  /* ------------------------------------------------------------------------
+     2. State & Helpers
+     ------------------------------------------------------------------------ */
+  let activeKey = 'bail';
+  let isEditing = false;
+  let lastFocusedEl = null;
   let toastTimer = null;
 
+  const draftTexts = {
+    bail: TEMPLATES.bail.body,
+    writ: TEMPLATES.writ.body,
+    motion: TEMPLATES.motion.body
+  };
+
+  const draftTimestamps = {
+    bail: 'Just now',
+    writ: 'Just now',
+    motion: 'Just now'
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
   function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.hidden = false;
+    const toast = $('#toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
-    }, 2600);
+      toast.hidden = true;
+    }, 2800);
   }
 
-  /* ---------- Header Scroll & Active Nav Pill ---------- */
-  const siteHeader = document.getElementById('siteHeader');
-  const navLinks = Array.from(document.querySelectorAll('.pill-nav .nav-link'));
+  function countWords(text) {
+    const trimmed = text.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Header Scroll State, Active Nav Highlight & Mobile Menu
+     ------------------------------------------------------------------------ */
+  const siteHeader = $('#siteHeader');
+  const mobileMenuBtn = $('#mobileMenuBtn');
+  const mobileNav = $('#mobileNav');
+  const navLinks = $$('.pill-nav .nav-link');
   const sections = navLinks
-    .map(link => document.querySelector(link.getAttribute('href')))
+    .map((link) => document.getElementById(link.dataset.section))
     .filter(Boolean);
 
-  function updateHeaderScroll() {
-    if (!siteHeader) return;
-    siteHeader.classList.toggle('scrolled', window.scrollY > 24);
-  }
-
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(
-      entries => {
-        const visible = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const id = visible.target.id;
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.dataset.section === id);
-        });
-      },
-      { rootMargin: '-32% 0px -52% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
-    sections.forEach(sec => spy.observe(sec));
-  }
-
-  /* ---------- Scroll Reveal ---------- */
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const revealObs = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            revealObs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    reveals.forEach(el => revealObs.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('in-view'));
-  }
-
-  /* ---------- Mobile Menu ---------- */
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileNav = document.getElementById('mobileNav');
-
-  if (mobileMenuBtn && mobileNav) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      mobileMenuBtn.setAttribute('aria-expanded', String(!expanded));
-      mobileNav.hidden = expanded;
-    });
-
-    mobileNav.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('click', () => {
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.hidden = true;
-      });
-    });
-  }
-
-  /* ---------- Subtle Scales of Justice Blueprint Balance ---------- */
-  const heroSection = document.getElementById('home');
-  const scalesGroup = document.getElementById('scalesGroup');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (heroSection && scalesGroup && !prefersReduced) {
-    heroSection.addEventListener('mousemove', e => {
-      const rect = heroSection.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const tilt = (nx * 1.4).toFixed(2);
-      scalesGroup.style.transform = `rotate(${tilt}deg)`;
-    });
-
-    heroSection.addEventListener('mouseleave', () => {
-      scalesGroup.style.transform = 'rotate(0deg)';
-    });
-  }
-
-  /* ---------- Drafting Studio Renderer ---------- */
-  let currentDraftKey = 'bail';
-  let statuteMode = 'both';
-  const activeClauses = new Set();
-
-  const editorFileName = document.getElementById('editorFileName');
-  const draftCourt = document.getElementById('draftCourt');
-  const draftJurisdiction = document.getElementById('draftJurisdiction');
-  const draftCaseNo = document.getElementById('draftCaseNo');
-  const draftPetitioner = document.getElementById('draftPetitioner');
-  const draftRespondent = document.getElementById('draftRespondent');
-  const draftHeading = document.getElementById('draftHeading');
-  const draftBody = document.getElementById('draftBody');
-  const draftCitationRef = document.getElementById('draftCitationRef');
-  const insertedClausesEl = document.getElementById('insertedClauses');
-
-  function renderDraft(key) {
-    const draft = DRAFTS[key];
-    if (!draft || !draftBody) return;
-    currentDraftKey = key;
-
-    editorFileName.textContent = draft.file;
-    draftCourt.textContent = draft.court;
-    draftJurisdiction.textContent = draft.jurisdiction;
-    draftCaseNo.textContent = draft.caseNo;
-    draftPetitioner.textContent = draft.petitioner;
-    draftRespondent.textContent = draft.respondent;
-    draftCitationRef.textContent = draft.citation;
-
-    draftHeading.textContent = draft.headingLegacy;
-    if (statuteMode === 'both') {
-      const eq = document.createElement('span');
-      eq.className = 'statute-eq';
-      eq.textContent = draft.headingEq;
-      draftHeading.appendChild(eq);
+  function updateHeaderState() {
+    if (siteHeader) {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 12);
     }
-
-    draftBody.innerHTML = '';
-    draft.paragraphs.forEach(text => {
-      const p = document.createElement('p');
-      p.textContent = text;
-      draftBody.appendChild(p);
+    const scrollPos = window.scrollY + 150;
+    let currentId = '';
+    sections.forEach((sec) => {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
     });
-
-    document.querySelectorAll('.template-item').forEach(btn => {
-      const isMatch = btn.dataset.template === key;
-      btn.classList.toggle('active', isMatch);
-      btn.setAttribute('aria-selected', String(isMatch));
-    });
-
-    document.querySelectorAll('.interactive-card').forEach(card => {
-      card.classList.toggle('is-active', card.dataset.draftKey === key);
-    });
-
-    renderClauses();
-  }
-
-  function renderClauses() {
-    if (!insertedClausesEl) return;
-    insertedClausesEl.innerHTML = '';
-    activeClauses.forEach(key => {
-      const div = document.createElement('div');
-      div.className = 'inserted-clause';
-      div.textContent = CLAUSES[key];
-      insertedClausesEl.appendChild(div);
-    });
-
-    document.querySelectorAll('.clause-chip').forEach(chip => {
-      chip.classList.toggle('inserted', activeClauses.has(chip.dataset.clause));
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.dataset.section === currentId);
     });
   }
 
-  document.querySelectorAll('.template-item').forEach(btn => {
-    btn.addEventListener('click', () => renderDraft(btn.dataset.template));
-  });
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+  updateHeaderState();
 
-  document.querySelectorAll('.seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      statuteMode = btn.dataset.statute;
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderDraft(currentDraftKey);
+  function setMobileMenu(open) {
+    if (!mobileMenuBtn || !mobileNav) return;
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    mobileNav.hidden = !open;
+  }
+
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      setMobileMenu(!isOpen);
     });
+  }
+
+  $$('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMobileMenu(false));
   });
 
-  document.querySelectorAll('.clause-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      const key = chip.dataset.clause;
-      if (activeClauses.has(key)) {
-        activeClauses.delete(key);
-        showToast('CLAUSE REMOVED');
-      } else {
-        activeClauses.add(key);
-        showToast('CLAUSE INSERTED INTO DRAFT');
-      }
-      renderClauses();
+  /* Hero "Try Sample Draft" smooth-scroll + focus interactive preview */
+  const trySampleDraftBtn = $('#trySampleDraftBtn');
+  const showcaseShell = $('#showcaseShell');
+  if (trySampleDraftBtn && showcaseShell) {
+    trySampleDraftBtn.addEventListener('click', (e) => {
+      const target = document.getElementById('drafting');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const activeTab = document.querySelector('.showcase-tab.active');
+        if (activeTab) activeTab.focus({ preventScroll: true });
+        else showcaseShell.focus({ preventScroll: true });
+      }, 420);
     });
-  });
+  }
 
-  /* Hero Interactive Cards -> Sync & Jump to Drafting Studio */
-  document.querySelectorAll('.interactive-card').forEach(card => {
-    const activateCard = (event) => {
-      const key = card.dataset.draftKey;
-      const actionEl = event.target.closest('.mini-action');
-      renderDraft(key);
+  /* ------------------------------------------------------------------------
+     4. Interactive Drafting Showcase
+     ------------------------------------------------------------------------ */
+  const showcaseTabs = $$('.showcase-tab');
+  const draftPanel = $('#draftPanel');
+  const docTags = $('#docTags');
+  const docCitationText = $('#docCitationText');
+  const docCourtHeader = $('#docCourtHeader');
+  const docCaseNo = $('#docCaseNo');
+  const docParties = $('#docParties');
+  const docSubject = $('#docSubject');
+  const docBodyView = $('#docBodyView');
+  const docEditorWrap = $('#docEditorWrap');
+  const docEditorTextarea = $('#docEditorTextarea');
+  const editorWordCount = $('#editorWordCount');
+  const readinessValue = $('#readinessValue');
+  const readinessBar = $('#readinessBar');
+  const readinessFill = $('#readinessFill');
+  const statusSubtext = $('#statusSubtext');
+  const metaForum = $('#metaForum');
+  const metaStatute = $('#metaStatute');
+  const metaCitationCount = $('#metaCitationCount');
+  const metaUpdated = $('#metaUpdated');
+  const editDraftBtn = $('#editDraftBtn');
+  const saveDraftBtn = $('#saveDraftBtn');
+  const resetDraftBtn = $('#resetDraftBtn');
 
-      if (actionEl) {
-        event.stopPropagation();
-        if (actionEl.dataset.action === 'export') {
-          showToast('PREPARING FILING-READY PDF…');
-          setTimeout(() => window.print(), 350);
-          return;
-        }
-        document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
-        showToast('OPENED IN DRAFTING STUDIO');
-      }
+  function setEditMode(editing) {
+    isEditing = editing;
+    if (!docBodyView || !docEditorWrap || !editDraftBtn) return;
+
+    if (editing) {
+      docEditorTextarea.value = draftTexts[activeKey];
+      editorWordCount.textContent = `${countWords(docEditorTextarea.value)} words`;
+      docBodyView.hidden = true;
+      docEditorWrap.hidden = false;
+      editDraftBtn.textContent = 'Close Editor';
+      docEditorTextarea.focus();
+    } else {
+      docBodyView.hidden = false;
+      docEditorWrap.hidden = true;
+      editDraftBtn.textContent = 'Edit Draft';
+    }
+  }
+
+  function renderTemplate(key, animate = false) {
+    const data = TEMPLATES[key];
+    if (!data) return;
+
+    const apply = () => {
+      activeKey = key;
+
+      showcaseTabs.forEach((tab) => {
+        const selected = tab.dataset.template === key;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+
+      draftPanel.setAttribute('aria-labelledby', data.tabId);
+
+      docTags.innerHTML = data.tags
+        .map((tag) => `<span class="doc-tag">${escapeHtml(tag)}</span>`)
+        .join('');
+
+      docCitationText.textContent = data.citationPill;
+      docCourtHeader.innerHTML = escapeHtml(data.courtHeader).replace(/\n/g, '<br />');
+      docCaseNo.textContent = data.caseNo;
+      docParties.innerHTML = `<span><strong>Petitioner:</strong> ${escapeHtml(data.petitioner)}</span><span><strong>Respondent:</strong> ${escapeHtml(data.respondent)}</span>`;
+      docSubject.textContent = data.subject;
+      docBodyView.textContent = draftTexts[key];
+
+      readinessValue.textContent = `${data.readiness}%`;
+      readinessBar.setAttribute('aria-valuenow', String(data.readiness));
+      readinessFill.style.width = `${data.readiness}%`;
+      statusSubtext.textContent = data.statusText;
+      metaForum.textContent = data.forum;
+      metaStatute.textContent = data.statute;
+      metaCitationCount.textContent = `${data.citations.length} verified`;
+      metaUpdated.textContent = draftTimestamps[key];
+
+      setEditMode(false);
     };
 
-    card.addEventListener('click', activateCard);
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
+    if (animate && draftPanel) {
+      draftPanel.classList.add('switching');
+      setTimeout(() => {
+        apply();
+        draftPanel.classList.remove('switching');
+      }, 110);
+    } else {
+      apply();
+    }
+  }
+
+  showcaseTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.template;
+      if (key !== activeKey) {
+        renderTemplate(key, true);
+      }
+    });
+
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowRight') nextIdx = (index + 1) % showcaseTabs.length;
+      if (e.key === 'ArrowLeft') nextIdx = (index - 1 + showcaseTabs.length) % showcaseTabs.length;
+      if (e.key === 'Home') nextIdx = 0;
+      if (e.key === 'End') nextIdx = showcaseTabs.length - 1;
+      if (nextIdx !== null) {
         e.preventDefault();
-        renderDraft(card.dataset.draftKey);
-        document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
+        const nextTab = showcaseTabs[nextIdx];
+        nextTab.focus();
+        renderTemplate(nextTab.dataset.template, true);
       }
     });
   });
 
-  /* Copy & Export Buttons in Studio */
-  const copyDraftBtn = document.getElementById('copyDraftBtn');
-  if (copyDraftBtn) {
-    copyDraftBtn.addEventListener('click', async () => {
-      const draft = DRAFTS[currentDraftKey];
-      const extra = Array.from(activeClauses).map(k => CLAUSES[k]).join('\n\n');
-      const fullText = [
-        draft.court,
-        draft.jurisdiction,
-        draft.caseNo,
-        `${draft.petitioner} vs. ${draft.respondent}`,
-        '',
-        draft.headingLegacy,
-        statuteMode === 'both' ? draft.headingEq : '',
-        '',
-        ...draft.paragraphs,
-        extra
-      ].filter(Boolean).join('\n');
+  if (editDraftBtn) {
+    editDraftBtn.addEventListener('click', () => {
+      setEditMode(!isEditing);
+    });
+  }
 
-      try {
-        await navigator.clipboard.writeText(fullText);
-        showToast('PLEADING COPIED TO CLIPBOARD');
-      } catch {
-        showToast('COPY READY · SELECT TEXT TO COPY');
+  if (docEditorTextarea) {
+    docEditorTextarea.addEventListener('input', () => {
+      editorWordCount.textContent = `${countWords(docEditorTextarea.value)} words`;
+    });
+  }
+
+  if (saveDraftBtn) {
+    saveDraftBtn.addEventListener('click', () => {
+      const updated = docEditorTextarea.value.trim();
+      if (!updated) {
+        showToast('Draft text cannot be empty.');
+        return;
       }
+      draftTexts[activeKey] = updated;
+      draftTimestamps[activeKey] = 'Saved just now';
+      docBodyView.textContent = updated;
+      metaUpdated.textContent = draftTimestamps[activeKey];
+      setEditMode(false);
+      showToast('Draft updated in preview.');
     });
   }
 
-  const exportPdfBtn = document.getElementById('exportPdfBtn');
-  if (exportPdfBtn) {
-    exportPdfBtn.addEventListener('click', () => {
-      showToast('OPENING PRINT / PDF EXPORT');
-      setTimeout(() => window.print(), 280);
+  if (resetDraftBtn) {
+    resetDraftBtn.addEventListener('click', () => {
+      draftTexts[activeKey] = TEMPLATES[activeKey].body;
+      draftTimestamps[activeKey] = 'Just now';
+      docEditorTextarea.value = draftTexts[activeKey];
+      docBodyView.textContent = draftTexts[activeKey];
+      metaUpdated.textContent = 'Just now';
+      editorWordCount.textContent = `${countWords(docEditorTextarea.value)} words`;
+      showToast('Draft restored to template.');
     });
   }
 
-  /* ---------- Cases & Cause List Table + Inspector ---------- */
-  const tableBody = document.getElementById('casesTableBody');
-  const inspector = document.getElementById('caseInspector');
-  const caseSearch = document.getElementById('caseSearch');
-  let activeForum = 'all';
-  let selectedDocket = CASES[0].docket;
+  renderTemplate('bail', false);
 
-  function renderInspector(c) {
-    if (!inspector) return;
-    if (!c) {
-      inspector.innerHTML = '<div class="empty-state">Select a matter to view its brief summary.</div>';
-      return;
-    }
-    inspector.innerHTML = `
-      <div class="inspector-eyebrow mono">${c.docket}</div>
-      <h3 class="inspector-title">${c.title}</h3>
-      <div class="inspector-kv">
-        <div class="kv-row"><span>Court</span><span>${c.courtName}</span></div>
-        <div class="kv-row"><span>Bench</span><span>${c.bench}</span></div>
-        <div class="kv-row"><span>Next Hearing</span><span class="mono">${c.nextDate}</span></div>
-        <div class="kv-row"><span>Stage</span><span class="mono">${c.stage}</span></div>
-        <div class="kv-row"><span>Counsel</span><span>${c.counsel}</span></div>
+  /* ------------------------------------------------------------------------
+     5. Citation Drawer
+     ------------------------------------------------------------------------ */
+  const citationBackdrop = $('#citationBackdrop');
+  const citationDrawerBody = $('#citationDrawerBody');
+  const viewCitationsBtn = $('#viewCitationsBtn');
+  const closeCitationDrawerBtn = $('#closeCitationDrawer');
+
+  function openCitationsDrawer() {
+    const data = TEMPLATES[activeKey];
+    if (!data || !citationBackdrop || !citationDrawerBody) return;
+
+    lastFocusedEl = document.activeElement;
+    citationDrawerBody.innerHTML = data.citations
+      .map(
+        (c, idx) => `
+        <article class="citation-item">
+          <div class="citation-item-top">
+            <span class="citation-ref mono">${escapeHtml(c.ref)}</span>
+            <button type="button" class="copy-btn" data-copy-idx="${idx}">Copy</button>
+          </div>
+          <h4 class="citation-case">${escapeHtml(c.caseName)}</h4>
+          <p class="citation-court">${escapeHtml(c.court)}</p>
+          <p class="citation-ratio">${escapeHtml(c.ratio)}</p>
+        </article>`
+      )
+      .join('');
+
+    citationDrawerBody.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = data.citations[Number(btn.dataset.copyIdx)];
+        if (!item) return;
+        const text = `${item.ref} — ${item.caseName} (${item.court})`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1600);
+        showToast(`Copied ${item.ref}`);
+      });
+    });
+
+    citationBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeCitationDrawerBtn.focus();
+  }
+
+  function closeCitationsDrawer() {
+    if (!citationBackdrop || citationBackdrop.hidden) return;
+    citationBackdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocusedEl) lastFocusedEl.focus();
+  }
+
+  if (viewCitationsBtn) viewCitationsBtn.addEventListener('click', openCitationsDrawer);
+  if (closeCitationDrawerBtn) closeCitationDrawerBtn.addEventListener('click', closeCitationsDrawer);
+  if (citationBackdrop) {
+    citationBackdrop.addEventListener('click', (e) => {
+      if (e.target === citationBackdrop) closeCitationsDrawer();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Export PDF Preview Modal & Download
+     ------------------------------------------------------------------------ */
+  const pdfBackdrop = $('#pdfBackdrop');
+  const pdfPreviewSheet = $('#pdfPreviewSheet');
+  const exportPdfBtn = $('#exportPdfBtn');
+  const closePdfModalBtn = $('#closePdfModal');
+  const printPdfBtn = $('#printPdfBtn');
+  const downloadDraftTxtBtn = $('#downloadDraftTxtBtn');
+
+  function openPdfPreview() {
+    const data = TEMPLATES[activeKey];
+    if (!data || !pdfBackdrop || !pdfPreviewSheet) return;
+
+    lastFocusedEl = document.activeElement;
+    pdfPreviewSheet.innerHTML = `
+      <h4>${escapeHtml(data.courtHeader).replace(/\n/g, '<br />')}</h4>
+      <div class="pdf-case">${escapeHtml(data.caseNo)}</div>
+      <div class="pdf-parties">
+        <div><strong>Petitioner:</strong> ${escapeHtml(data.petitioner)}</div>
+        <div><strong>Respondent:</strong> ${escapeHtml(data.respondent)}</div>
       </div>
-      <p class="inspector-note">${c.note}</p>
-      <button type="button" class="btn-outline btn-full" id="inspectorOpenDraft">Open Matter Draft</button>
+      <p class="pdf-subject">${escapeHtml(data.subject)}</p>
+      <div class="pdf-body">${escapeHtml(draftTexts[activeKey])}</div>
+      <div class="pdf-cite">${escapeHtml(data.citationPill)} • Prepared with DifAi by Sirah Digitals</div>
     `;
 
-    inspector.querySelector('#inspectorOpenDraft')?.addEventListener('click', () => {
-      const targetKey = c.docket.startsWith('CRL') ? 'bail'
-        : c.docket.startsWith('WP') ? 'writ'
-        : 'motion';
-      renderDraft(targetKey);
-      document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
-      showToast(`LOADED ${c.docket} IN STUDIO`);
-    });
-  }
-
-  function renderCases() {
-    if (!tableBody) return;
-    const query = (caseSearch?.value || '').trim().toLowerCase();
-    const filtered = CASES.filter(c => {
-      const matchesForum = activeForum === 'all' || c.forum === activeForum;
-      const matchesQuery = !query || [c.docket, c.title, c.subtitle, c.courtName, c.stage]
-        .join(' ')
-        .toLowerCase()
-        .includes(query);
-      return matchesForum && matchesQuery;
-    });
-
-    if (!filtered.length) {
-      tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No matters match this filter.</td></tr>';
-      renderInspector(null);
-      return;
-    }
-
-    if (!filtered.some(c => c.docket === selectedDocket)) {
-      selectedDocket = filtered[0].docket;
-    }
-
-    tableBody.innerHTML = filtered.map(c => `
-      <tr class="${c.docket === selectedDocket ? 'selected' : ''}" data-docket="${c.docket}">
-        <td class="mono" style="font-size: 11px; color: #CFCFCF; white-space: nowrap;">${c.docket}</td>
-        <td>
-          <span class="matter-cell-title">${c.title}</span>
-          <span class="matter-cell-sub">${c.subtitle}</span>
-        </td>
-        <td>${c.courtName}</td>
-        <td class="mono" style="font-size: 11.5px; white-space: nowrap;">${c.nextDate}</td>
-        <td><span class="stage-pill">${c.stage}</span></td>
-      </tr>
-    `).join('');
-
-    tableBody.querySelectorAll('tr[data-docket]').forEach(row => {
-      row.addEventListener('click', () => {
-        selectedDocket = row.dataset.docket;
-        renderCases();
-      });
-    });
-
-    renderInspector(filtered.find(c => c.docket === selectedDocket));
-  }
-
-  caseSearch?.addEventListener('input', renderCases);
-  document.querySelectorAll('.filter-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      activeForum = pill.dataset.filter;
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p === pill));
-      renderCases();
-    });
-  });
-
-  /* ---------- Pricing Billing Toggle ---------- */
-  document.querySelectorAll('.bill-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.billing;
-      document.querySelectorAll('.bill-btn').forEach(b => b.classList.toggle('active', b === btn));
-
-      document.querySelectorAll('.price-card .amount').forEach(el => {
-        el.textContent = mode === 'annual' ? el.dataset.annual : el.dataset.monthly;
-      });
-
-      document.querySelectorAll('.price-note').forEach(note => {
-        if (!note.dataset.defaultText) note.dataset.defaultText = note.textContent;
-        note.textContent = mode === 'annual' && note.dataset.annualNote
-          ? note.dataset.annualNote
-          : note.dataset.defaultText;
-      });
-    });
-  });
-
-  /* ---------- FAQ Accordion ---------- */
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const q = item.querySelector('.faq-question');
-    const a = item.querySelector('.faq-answer');
-    if (!q || !a) return;
-
-    q.addEventListener('click', () => {
-      const isOpen = item.classList.contains('open');
-
-      document.querySelectorAll('.faq-item.open').forEach(other => {
-        other.classList.remove('open');
-        other.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
-        const otherAns = other.querySelector('.faq-answer');
-        if (otherAns) otherAns.style.maxHeight = null;
-      });
-
-      if (!isOpen) {
-        item.classList.add('open');
-        q.setAttribute('aria-expanded', 'true');
-        a.style.maxHeight = `${a.scrollHeight}px`;
-      }
-    });
-  });
-
-  /* ---------- Modal System (Sign in / Get Started / Demo) ---------- */
-  const backdrop = document.getElementById('modalBackdrop');
-  const modalClose = document.getElementById('modalClose');
-  const modalEyebrow = document.getElementById('modalEyebrow');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalSub = document.getElementById('modalSub');
-  const modalForm = document.getElementById('modalForm');
-  const modalSubmit = document.getElementById('modalSubmit');
-  const modalSuccess = document.getElementById('modalSuccess');
-  const successHeading = document.getElementById('successHeading');
-  const successMessage = document.getElementById('successMessage');
-  const modalDoneBtn = document.getElementById('modalDoneBtn');
-
-  const nameField = document.getElementById('nameField');
-  const courtField = document.getElementById('courtField');
-  const passwordField = document.getElementById('passwordField');
-  const planField = document.getElementById('planField');
-  const inputPlan = document.getElementById('inputPlan');
-  const inputEmail = document.getElementById('inputEmail');
-
-  let currentModalMode = 'getstarted';
-
-  function openModal(mode, planLabel) {
-    if (!backdrop) return;
-    currentModalMode = mode;
-    modalForm.hidden = false;
-    modalSuccess.hidden = true;
-    modalForm.reset();
-
-    if (mode === 'signin') {
-      modalEyebrow.textContent = 'RETURNING ADVOCATE';
-      modalTitle.textContent = 'Sign in to DifAi';
-      modalSub.textContent = 'Access your encrypted chamber briefs and cause list.';
-      nameField.hidden = true;
-      courtField.hidden = true;
-      planField.hidden = true;
-      passwordField.hidden = false;
-      modalSubmit.textContent = 'Sign in';
-    } else if (mode === 'demo') {
-      modalEyebrow.textContent = 'CHAMBER WALKTHROUGH';
-      modalTitle.textContent = 'Book a Live Demo';
-      modalSub.textContent = 'A 20-minute walkthrough tailored to your court and drafting templates.';
-      nameField.hidden = false;
-      courtField.hidden = false;
-      planField.hidden = true;
-      passwordField.hidden = true;
-      modalSubmit.textContent = 'Schedule Demo';
-    } else {
-      modalEyebrow.textContent = '14-DAY FREE TRIAL · NO CARD';
-      modalTitle.textContent = 'Get Started with DifAi';
-      modalSub.textContent = 'Set up your Indian advocate workspace in under two minutes.';
-      nameField.hidden = false;
-      courtField.hidden = false;
-      planField.hidden = false;
-      passwordField.hidden = true;
-      inputPlan.value = planLabel || 'Solo Advocate — ₹699/mo + GST';
-      modalSubmit.textContent = 'Start Free Trial';
-    }
-
-    backdrop.hidden = false;
+    pdfBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => inputEmail?.focus(), 60);
+    closePdfModalBtn.focus();
+    showToast('PDF print preview ready.');
   }
 
-  function closeModal() {
-    if (!backdrop) return;
-    backdrop.hidden = true;
+  function closePdfPreview() {
+    if (!pdfBackdrop || pdfBackdrop.hidden) return;
+    pdfBackdrop.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocusedEl) lastFocusedEl.focus();
   }
 
-  document.querySelectorAll('[data-open-modal]').forEach(trigger => {
+  if (exportPdfBtn) exportPdfBtn.addEventListener('click', openPdfPreview);
+  if (closePdfModalBtn) closePdfModalBtn.addEventListener('click', closePdfPreview);
+  if (pdfBackdrop) {
+    pdfBackdrop.addEventListener('click', (e) => {
+      if (e.target === pdfBackdrop) closePdfPreview();
+    });
+  }
+
+  if (printPdfBtn) {
+    printPdfBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
+  if (downloadDraftTxtBtn) {
+    downloadDraftTxtBtn.addEventListener('click', () => {
+      const data = TEMPLATES[activeKey];
+      const content = [
+        data.courtHeader,
+        data.caseNo,
+        '',
+        `Petitioner: ${data.petitioner}`,
+        `Respondent: ${data.respondent}`,
+        '',
+        data.subject.toUpperCase(),
+        '',
+        draftTexts[activeKey],
+        '',
+        `${data.citationPill} | Generated with DifAi by Sirah Digitals`
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `difai-${activeKey}-draft.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Draft downloaded as .txt');
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Accessible FAQ Accordion
+     ------------------------------------------------------------------------ */
+  $$('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      openModal(trigger.dataset.openModal, trigger.dataset.plan);
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const content = trigger.nextElementSibling;
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      if (content) content.hidden = expanded;
     });
   });
 
-  modalClose?.addEventListener('click', closeModal);
-  modalDoneBtn?.addEventListener('click', closeModal);
-  backdrop?.addEventListener('click', e => {
-    if (e.target === backdrop) closeModal();
-  });
+  /* ------------------------------------------------------------------------
+     8. Chamber Trial & Sign-in Modals
+     ------------------------------------------------------------------------ */
+  const authBackdrop = $('#authBackdrop');
+  const authModalEyebrow = $('#authModalEyebrow');
+  const authModalTitle = $('#authModalTitle');
+  const authModalSub = $('#authModalSub');
+  const authForm = $('#authForm');
+  const authSuccess = $('#authSuccess');
+  const authSuccessTitle = $('#authSuccessTitle');
+  const authSuccessCopy = $('#authSuccessCopy');
+  const authSubmitBtn = $('#authSubmitBtn');
+  const closeAuthModalBtn = $('#closeAuthModal');
+  const authDoneBtn = $('#authDoneBtn');
+  const nameFieldGroup = $('#nameFieldGroup');
+  const courtFieldGroup = $('#courtFieldGroup');
+  const advocateEmail = $('#advocateEmail');
 
-  window.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeModal();
-  });
-
-  modalForm?.addEventListener('submit', e => {
-    e.preventDefault();
-    const email = inputEmail?.value.trim() || 'your email';
-
-    modalForm.hidden = true;
-    modalSuccess.hidden = false;
-
-    if (currentModalMode === 'signin') {
-      successHeading.textContent = 'Sign-in link dispatched.';
-      successMessage.textContent = `This static preview does not connect to a live auth server yet. A real workspace would authenticate ${email}.`;
-    } else if (currentModalMode === 'demo') {
-      successHeading.textContent = 'Demo request logged.';
-      successMessage.textContent = `Thank you — our Sirah Digitals team will reach out to ${email} to confirm your chamber walkthrough.`;
-    } else {
-      successHeading.textContent = 'Chamber workspace reserved.';
-      successMessage.textContent = `Onboarding details for ${inputPlan.value} will be sent to ${email} once connected to your backend.`;
+  const MODAL_COPY = {
+    signin: {
+      eyebrow: 'DIFAI CHAMBER',
+      title: 'Sign in',
+      sub: 'Access your active matters, drafts, and cause lists.',
+      submit: 'Send Sign-in Link',
+      showName: false,
+      showCourt: false,
+      successTitle: 'Sign-in link dispatched.',
+      successCopy: 'Check your inbox for a one-time access link to your DifAi chamber.'
+    },
+    trial: {
+      eyebrow: 'CHAMBER TRIAL',
+      title: 'Start Chamber Trial',
+      sub: '14-day chamber trial • ₹699/month + GST after trial • No card required.',
+      submit: 'Start 14-Day Trial',
+      showName: true,
+      showCourt: true,
+      successTitle: 'Chamber trial ready.',
+      successCopy: 'Your 14-day DifAi chamber workspace is provisioned. Check your email to enter.'
     }
+  };
+
+  let currentModalMode = 'trial';
+
+  function openAuthModal(mode) {
+    const cfg = MODAL_COPY[mode] || MODAL_COPY.trial;
+    currentModalMode = mode;
+    lastFocusedEl = document.activeElement;
+    setMobileMenu(false);
+
+    authModalEyebrow.textContent = cfg.eyebrow;
+    authModalTitle.textContent = cfg.title;
+    authModalSub.textContent = cfg.sub;
+    authSubmitBtn.textContent = cfg.submit;
+    nameFieldGroup.hidden = !cfg.showName;
+    courtFieldGroup.hidden = !cfg.showCourt;
+
+    authForm.hidden = false;
+    authSuccess.hidden = true;
+    authForm.reset();
+
+    authBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    advocateEmail.focus();
+  }
+
+  function closeAuthModal() {
+    if (!authBackdrop || authBackdrop.hidden) return;
+    authBackdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocusedEl) lastFocusedEl.focus();
+  }
+
+  $$('[data-open-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openAuthModal(btn.dataset.openModal);
+    });
   });
 
-  /* ---------- Initial Hydration ---------- */
-  renderDraft('bail');
-  renderCases();
+  if (closeAuthModalBtn) closeAuthModalBtn.addEventListener('click', closeAuthModal);
+  if (authDoneBtn) authDoneBtn.addEventListener('click', closeAuthModal);
+  if (authBackdrop) {
+    authBackdrop.addEventListener('click', (e) => {
+      if (e.target === authBackdrop) closeAuthModal();
+    });
+  }
+
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cfg = MODAL_COPY[currentModalMode];
+      authSuccessTitle.textContent = cfg.successTitle;
+      authSuccessCopy.textContent = cfg.successCopy;
+      authForm.hidden = true;
+      authSuccess.hidden = false;
+      showToast(cfg.successTitle);
+    });
+  }
+
+  /* Global Escape key dismissal */
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (citationBackdrop && !citationBackdrop.hidden) closeCitationsDrawer();
+    else if (pdfBackdrop && !pdfBackdrop.hidden) closePdfPreview();
+    else if (authBackdrop && !authBackdrop.hidden) closeAuthModal();
+    else if (mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') setMobileMenu(false);
+  });
 })();

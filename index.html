@@ -3,37 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="DifAi by Sirah Digitals — Practice management built for Indian advocates, not adapted for them. Cases, drafting, billing, and research in one calm, monochrome workspace starting at ₹699/month." />
+  <meta name="description" content="DifAi — A product by Sirah Digitals. Practice management built for Indian advocates, not adapted for them. Cases, drafting, billing, and verified citations starting at ₹699/month + GST." />
   <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" type="image/svg+xml" href="assets/difai-logo.svg" />
   <title>DifAi — Practice Management Built for Indian Advocates</title>
 
-  <!-- Crisp Editorial & Technical Font Pairing -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Subtle architectural paper grain & vignette -->
-  <div class="ambient-vignette" aria-hidden="true"></div>
-  <div class="blueprint-grid" aria-hidden="true"></div>
+  <a href="#top" class="skip-link">Skip to content</a>
 
-  <!-- Top Navigation Header -->
+  <!-- Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <!-- Top Left: Official DifAi Logo -->
-      <a href="#home" class="brand" aria-label="DifAi Home — A product by Sirah Digitals">
+      <a href="#top" class="brand" aria-label="DifAi Home — A product by Sirah Digitals">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Outer Shield Wireline -->
-            <path d="M20 2L4 8.2V21.5C4 31.6 10.9 39.2 20 42C29.1 39.2 36 31.6 36 21.5V8.2L20 2Z" stroke="currentColor" stroke-width="1.6" fill="#0F0F0F"/>
-            <!-- Inner Shield Trim -->
-            <path d="M20 5.4L7.2 10.4V21.4C7.2 29.6 12.6 36 20 38.6C27.4 36 32.8 29.6 32.8 21.4V10.4L20 5.4Z" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
-            <!-- Crisp 'D' Monogram -->
-            <path d="M13 13.5H19.4C24.5 13.5 27.6 16.5 27.6 21.5C27.6 26.5 24.5 29.5 19.4 29.5H13V13.5ZM16.2 16.3V26.7H19.1C22.4 26.7 24.3 24.8 24.3 21.5C24.3 18.2 22.4 16.3 19.1 16.3H16.2Z" fill="currentColor"/>
-            <!-- 8-Point Star (Precision Emblem) -->
-            <path d="M27.8 9.2L28.6 11.4L30.8 10.6L30 12.8L32.2 13.6L30 14.4L30.8 16.6L28.6 15.8L27.8 18L27 15.8L24.8 16.6L25.6 14.4L23.4 13.6L25.6 12.8L24.8 10.6L27 11.4L27.8 9.2Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.6"/>
+          <img
+            src="assets/difai-logo.svg"
+            alt=""
+            width="34"
+            height="38"
+            class="brand-logo-img"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <svg class="brand-logo-fallback" viewBox="-4 -4 48 52" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 1.5L3.5 8V21.5C3.5 32 10.6 39.8 20 42.5C29.4 39.8 36.5 32 36.5 21.5V8L20 1.5Z" fill="#111111" stroke="#FFFFFF" stroke-width="1.65" stroke-linejoin="round"/>
+            <path d="M20 5.1L6.9 10.3V21.4C6.9 29.9 12.5 36.3 20 38.9C27.5 36.3 33.1 29.9 33.1 21.4V10.3L20 5.1Z" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="0.9" stroke-linejoin="round"/>
+            <path d="M12.6 13.6H19.4C24.7 13.6 27.9 16.7 27.9 21.7C27.9 26.7 24.7 29.8 19.4 29.8H12.6V13.6ZM16 16.6V26.8H19.2C22.6 26.8 24.5 24.9 24.5 21.7C24.5 18.5 22.6 16.6 19.2 16.6H16Z" fill="#FFFFFF"/>
+            <path d="M27.7 8.4L28.55 10.75L30.9 9.9L30.05 12.25L32.4 13.1L30.05 13.95L30.9 16.3L28.55 15.45L27.7 17.8L26.85 15.45L24.5 16.3L25.35 13.95L23 13.1L25.35 12.25L24.5 9.9L26.85 10.75L27.7 8.4Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.7" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -42,20 +42,18 @@
         </span>
       </a>
 
-      <!-- Top Center: Rounded Pill Navbar -->
       <nav class="pill-nav" aria-label="Primary navigation">
-        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#challenges" class="nav-link" data-section="challenges">Challenges</a>
+        <a href="#workspace" class="nav-link" data-section="workspace">Workspace</a>
         <a href="#drafting" class="nav-link" data-section="drafting">Drafting</a>
-        <a href="#cases" class="nav-link" data-section="cases">Cases</a>
-        <a href="#chamber" class="nav-link" data-section="chamber">The Chamber</a>
+        <a href="#workflow" class="nav-link" data-section="workflow">Workflow</a>
         <a href="#pricing" class="nav-link" data-section="pricing">Pricing</a>
         <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
       </nav>
 
-      <!-- Top Right: Actions -->
       <div class="header-actions">
         <button type="button" class="btn-signin" data-open-modal="signin">Sign in</button>
-        <button type="button" class="btn-primary-sm" data-open-modal="getstarted">Get Started</button>
+        <button type="button" class="btn-primary-sm" data-open-modal="trial">Start Chamber Trial</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span>
           <span></span>
@@ -63,243 +61,108 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#challenges" class="mobile-nav-link">Challenges</a>
+      <a href="#workspace" class="mobile-nav-link">Workspace</a>
       <a href="#drafting" class="mobile-nav-link">Drafting</a>
-      <a href="#cases" class="mobile-nav-link">Cases</a>
-      <a href="#chamber" class="mobile-nav-link">The Chamber</a>
+      <a href="#workflow" class="mobile-nav-link">Workflow</a>
       <a href="#pricing" class="mobile-nav-link">Pricing</a>
       <a href="#faq" class="mobile-nav-link">FAQ</a>
       <div class="mobile-nav-actions">
         <button type="button" class="btn-outline" data-open-modal="signin">Sign in</button>
-        <button type="button" class="btn-primary" data-open-modal="getstarted">Get Started</button>
+        <button type="button" class="btn-primary" data-open-modal="trial">Start Chamber Trial</button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ========================= HERO ========================= -->
-    <section class="hero" id="home">
-      <!-- Sweeping Architectural Blueprint: Grand Court Building & Balanced Scales of Justice -->
-      <div class="court-blueprint" id="courtBlueprint" aria-hidden="true">
-        <svg viewBox="0 0 1440 860" fill="none" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- 01. Hero (#top — Positioning & Trial) -->
+    <section class="hero" id="top">
+      <!-- Subtle low-opacity courthouse & scales line-art anchored softly near the base -->
+      <div class="blueprint-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1440 560" fill="none" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="fadeDown" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-              <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.14"/>
-              <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
-            <radialGradient id="pedimentGlow" cx="50%" cy="18%" r="42%">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
-              <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.02"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="beamFade" x1="0" y1="0" x2="1" y2="0">
+            <linearGradient id="baseFade" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-              <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
-              <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.055"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.085"/>
             </linearGradient>
+            <radialGradient id="heroScrim" cx="50%" cy="28%" r="50%">
+              <stop offset="0%" stop-color="#0A0A0A" stop-opacity="0.97"/>
+              <stop offset="68%" stop-color="#0A0A0A" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+            </radialGradient>
           </defs>
 
-          <!-- Subtle crown glow -->
-          <rect x="0" y="0" width="1440" height="860" fill="url(#pedimentGlow)"/>
+          <g stroke="url(#baseFade)" stroke-width="0.95">
+            <!-- Side Wings -->
+            <line x1="0" y1="328" x2="410" y2="328"/>
+            <line x1="0" y1="344" x2="410" y2="344"/>
+            <line x1="1030" y1="328" x2="1440" y2="328"/>
+            <line x1="1030" y1="344" x2="1440" y2="344"/>
+            <path d="M84 516V432C84 412 100 398 120 398C140 398 156 412 156 432V516"/>
+            <path d="M214 516V432C214 412 230 398 250 398C270 398 286 412 286 432V516"/>
+            <path d="M1154 516V432C1154 412 1170 398 1190 398C1210 398 1226 412 1226 432V516"/>
+            <path d="M1284 516V432C1284 412 1300 398 1320 398C1340 398 1356 412 1356 432V516"/>
 
-          <!-- Compass & Construction Geometry Arcs -->
-          <g stroke="rgba(255,255,255,0.06)" stroke-width="0.75">
-            <circle cx="720" cy="148" r="240" stroke-dasharray="3 7"/>
-            <circle cx="720" cy="148" r="390" stroke-dasharray="2 10"/>
-            <circle cx="720" cy="148" r="560" stroke-dasharray="1 12"/>
-            <!-- Center vertical datum axis -->
-            <line x1="720" y1="0" x2="720" y2="860" stroke-dasharray="4 6"/>
-            <!-- Horizontal blueprint datum lines -->
-            <line x1="40" y1="148" x2="1400" y2="148" stroke-dasharray="2 8"/>
-            <line x1="110" y1="296" x2="1330" y2="296" stroke-dasharray="2 10"/>
-            <line x1="60" y1="712" x2="1380" y2="712" stroke-dasharray="3 6"/>
+            <!-- Central Courthouse Pediment & Columns -->
+            <polygon points="410,316 720,188 1030,316"/>
+            <polygon points="442,312 720,200 998,312" stroke-opacity="0.7"/>
+            <rect x="410" y="316" width="620" height="20"/>
+            <rect x="440" y="336" width="36" height="180"/>
+            <rect x="526" y="336" width="36" height="180"/>
+            <rect x="612" y="336" width="36" height="180"/>
+            <rect x="792" y="336" width="36" height="180"/>
+            <rect x="878" y="336" width="36" height="180"/>
+            <rect x="964" y="336" width="36" height="180"/>
+
+            <!-- Base Steps -->
+            <line x1="365" y1="516" x2="1075" y2="516"/>
+            <line x1="335" y1="530" x2="1105" y2="530"/>
+            <line x1="305" y1="544" x2="1135" y2="544"/>
           </g>
 
-          <!-- Faint Drafting Margin Annotations -->
-          <g fill="rgba(255,255,255,0.18)" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.6">
-            <text x="64" y="138">FIG. 01 — ELEVATION</text>
-            <text x="1220" y="138">SCALE 1:250</text>
-            <text x="64" y="286">DATUM +14.80 M</text>
-            <text x="1220" y="286">AXIS 00° / SYM</text>
-            <text x="64" y="702">PLINTH LEVEL ±0.00</text>
-            <text x="1220" y="702">REF. IND-HC-IV</text>
+          <!-- Soft edge scales -->
+          <g stroke="rgba(255,255,255,0.06)" stroke-width="0.9">
+            <line x1="176" y1="168" x2="176" y2="300"/>
+            <circle cx="176" cy="166" r="2.8"/>
+            <line x1="122" y1="188" x2="230" y2="188"/>
+            <path d="M122 188L104 236H140L122 188Z"/>
+            <path d="M230 188L212 236H248L230 188Z"/>
+
+            <line x1="1264" y1="168" x2="1264" y2="300"/>
+            <circle cx="1264" cy="166" r="2.8"/>
+            <line x1="1210" y1="188" x2="1318" y2="188"/>
+            <path d="M1210 188L1192 236H1228L1210 188Z"/>
+            <path d="M1318 188L1300 236H1336L1318 188Z"/>
           </g>
 
-          <!-- Court Dome Silhouette Behind Pediment -->
-          <g class="bp-draw" stroke="rgba(255,255,255,0.09)" stroke-width="0.9">
-            <path d="M510 228C510 112 604 38 720 38C836 38 930 112 930 228"/>
-            <path d="M546 228C546 126 624 54 720 54C816 54 894 126 894 228" stroke-dasharray="2 5"/>
-            <!-- Dome meridian ribs -->
-            <path d="M620 228C626 142 664 62 720 38"/>
-            <path d="M820 228C814 142 776 62 720 38"/>
-            <path d="M674 228C678 148 696 72 720 38" stroke-opacity="0.55"/>
-            <path d="M766 228C762 148 744 72 720 38" stroke-opacity="0.55"/>
-            <!-- Finial Spire -->
-            <line x1="720" y1="8" x2="720" y2="38"/>
-            <circle cx="720" cy="12" r="3" fill="rgba(255,255,255,0.16)"/>
-          </g>
-
-          <!-- Balanced Scales of Justice (Gentle JS parallax layer) -->
-          <g id="scalesGroup" class="scales-group">
-            <!-- Central Balance Pivot -->
-            <circle cx="720" cy="148" r="5" stroke="rgba(255,255,255,0.34)" stroke-width="1"/>
-            <circle cx="720" cy="148" r="1.8" fill="rgba(255,255,255,0.45)"/>
-
-            <!-- Wide Balanced Crossbeam -->
-            <path d="M248 164L720 148L1192 164" stroke="url(#beamFade)" stroke-width="1.2"/>
-            <path d="M276 168L720 153L1164 168" stroke="url(#beamFade)" stroke-width="0.6" stroke-dasharray="3 4"/>
-
-            <!-- Decorative Beam Terminals -->
-            <circle cx="248" cy="164" r="3.2" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
-            <circle cx="1192" cy="164" r="3.2" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
-
-            <!-- Left Scale Assembly -->
-            <g class="scale-pan scale-pan-left" stroke="rgba(255,255,255,0.18)" stroke-width="0.85">
-              <line x1="248" y1="167" x2="188" y2="314"/>
-              <line x1="248" y1="167" x2="248" y2="320" stroke-dasharray="2 4" stroke-opacity="0.6"/>
-              <line x1="248" y1="167" x2="308" y2="314"/>
-              <line x1="180" y1="314" x2="316" y2="314" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-              <path d="M182 314C198 350 298 350 314 314" fill="rgba(255,255,255,0.018)" stroke="rgba(255,255,255,0.24)"/>
-              <path d="M196 322C212 342 284 342 300 322" stroke-opacity="0.45"/>
-            </g>
-
-            <!-- Right Scale Assembly -->
-            <g class="scale-pan scale-pan-right" stroke="rgba(255,255,255,0.18)" stroke-width="0.85">
-              <line x1="1192" y1="167" x2="1132" y2="314"/>
-              <line x1="1192" y1="167" x2="1192" y2="320" stroke-dasharray="2 4" stroke-opacity="0.6"/>
-              <line x1="1192" y1="167" x2="1252" y2="314"/>
-              <line x1="1124" y1="314" x2="1260" y2="314" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-              <path d="M1126 314C1142 350 1242 350 1258 314" fill="rgba(255,255,255,0.018)" stroke="rgba(255,255,255,0.24)"/>
-              <path d="M1140 322C1156 342 1228 342 1244 322" stroke-opacity="0.45"/>
-            </g>
-          </g>
-
-          <!-- Grand Classical Courthouse Elevation with Upper Pediment Gap -->
-          <g class="bp-court" stroke="url(#fadeDown)" stroke-width="1">
-            <!-- Left & Right Pediment Cornice Slopes (Open Gap in Center for Sirah Emblem) -->
-            <polyline points="210,274 636,102"/>
-            <polyline points="804,102 1230,274"/>
-            <polyline points="228,284 646,118" stroke-opacity="0.55"/>
-            <polyline points="794,118 1212,284" stroke-opacity="0.55"/>
-            <!-- Small Architectural Brackets flanking the Pediment Gap -->
-            <path d="M624 98H648V122" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
-            <path d="M816 98H792V122" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>
-
-            <!-- Entablature / Architrave -->
-            <line x1="184" y1="274" x2="1256" y2="274"/>
-            <line x1="196" y1="294" x2="1244" y2="294"/>
-            <line x1="208" y1="322" x2="1232" y2="322"/>
-            <line x1="208" y1="334" x2="1232" y2="334" stroke-opacity="0.5"/>
-
-            <!-- Frieze Triglyph Ticks -->
-            <g stroke="rgba(255,255,255,0.12)" stroke-width="0.75">
-              <line x1="260" y1="294" x2="260" y2="322"/><line x1="266" y1="294" x2="266" y2="322"/>
-              <line x1="340" y1="294" x2="340" y2="322"/><line x1="346" y1="294" x2="346" y2="322"/>
-              <line x1="420" y1="294" x2="420" y2="322"/><line x1="426" y1="294" x2="426" y2="322"/>
-              <line x1="500" y1="294" x2="500" y2="322"/><line x1="506" y1="294" x2="506" y2="322"/>
-              <line x1="934" y1="294" x2="934" y2="322"/><line x1="940" y1="294" x2="940" y2="322"/>
-              <line x1="1014" y1="294" x2="1014" y2="322"/><line x1="1020" y1="294" x2="1020" y2="322"/>
-              <line x1="1094" y1="294" x2="1094" y2="322"/><line x1="1100" y1="294" x2="1100" y2="322"/>
-              <line x1="1174" y1="294" x2="1174" y2="322"/><line x1="1180" y1="294" x2="1180" y2="322"/>
-            </g>
-
-            <!-- Colonnade (4 Fluted Columns Left, 4 Fluted Columns Right — Clear Center Sanctum) -->
-            <!-- Left Columns -->
-            <g>
-              <rect x="234" y="346" width="38" height="366"/>
-              <line x1="246" y1="346" x2="246" y2="712" stroke-opacity="0.45"/>
-              <line x1="260" y1="346" x2="260" y2="712" stroke-opacity="0.45"/>
-              <rect x="226" y="334" width="54" height="12"/>
-              <rect x="226" y="700" width="54" height="12"/>
-
-              <rect x="330" y="346" width="38" height="366"/>
-              <line x1="342" y1="346" x2="342" y2="712" stroke-opacity="0.45"/>
-              <line x1="356" y1="346" x2="356" y2="712" stroke-opacity="0.45"/>
-              <rect x="322" y="334" width="54" height="12"/>
-              <rect x="322" y="700" width="54" height="12"/>
-
-              <rect x="426" y="346" width="38" height="366"/>
-              <line x1="438" y1="346" x2="438" y2="712" stroke-opacity="0.45"/>
-              <line x1="452" y1="346" x2="452" y2="712" stroke-opacity="0.45"/>
-              <rect x="418" y="334" width="54" height="12"/>
-              <rect x="418" y="700" width="54" height="12"/>
-
-              <rect x="522" y="346" width="38" height="366"/>
-              <line x1="534" y1="346" x2="534" y2="712" stroke-opacity="0.45"/>
-              <line x1="548" y1="346" x2="548" y2="712" stroke-opacity="0.45"/>
-              <rect x="514" y="334" width="54" height="12"/>
-              <rect x="514" y="700" width="54" height="12"/>
-            </g>
-
-            <!-- Right Columns -->
-            <g>
-              <rect x="880" y="346" width="38" height="366"/>
-              <line x1="892" y1="346" x2="892" y2="712" stroke-opacity="0.45"/>
-              <line x1="906" y1="346" x2="906" y2="712" stroke-opacity="0.45"/>
-              <rect x="872" y="334" width="54" height="12"/>
-              <rect x="872" y="700" width="54" height="12"/>
-
-              <rect x="976" y="346" width="38" height="366"/>
-              <line x1="988" y1="346" x2="988" y2="712" stroke-opacity="0.45"/>
-              <line x1="1002" y1="346" x2="1002" y2="712" stroke-opacity="0.45"/>
-              <rect x="968" y="334" width="54" height="12"/>
-              <rect x="968" y="700" width="54" height="12"/>
-
-              <rect x="1072" y="346" width="38" height="366"/>
-              <line x1="1084" y1="346" x2="1084" y2="712" stroke-opacity="0.45"/>
-              <line x1="1098" y1="346" x2="1098" y2="712" stroke-opacity="0.45"/>
-              <rect x="1064" y="334" width="54" height="12"/>
-              <rect x="1064" y="700" width="54" height="12"/>
-
-              <rect x="1168" y="346" width="38" height="366"/>
-              <line x1="1180" y1="346" x2="1180" y2="712" stroke-opacity="0.45"/>
-              <line x1="1194" y1="346" x2="1194" y2="712" stroke-opacity="0.45"/>
-              <rect x="1160" y="334" width="54" height="12"/>
-              <rect x="1160" y="700" width="54" height="12"/>
-            </g>
-
-            <!-- Central Court Archway -->
-            <path d="M598 712V486C598 418 652 364 720 364C788 364 842 418 842 486V712" stroke-opacity="0.5"/>
-            <path d="M620 712V492C620 436 665 390 720 390C775 390 820 436 820 492V712" stroke-dasharray="3 6" stroke-opacity="0.35"/>
-
-            <!-- Side Wing Extensions -->
-            <line x1="64" y1="398" x2="226" y2="398" stroke-opacity="0.5"/>
-            <line x1="1214" y1="398" x2="1376" y2="398" stroke-opacity="0.5"/>
-            <rect x="104" y="428" width="84" height="284" stroke-opacity="0.28"/>
-            <rect x="1252" y="428" width="84" height="284" stroke-opacity="0.28"/>
-
-            <!-- Grand Stepped Plinth -->
-            <line x1="156" y1="712" x2="1284" y2="712"/>
-            <line x1="132" y1="730" x2="1308" y2="730" stroke-opacity="0.72"/>
-            <line x1="108" y1="748" x2="1332" y2="748" stroke-opacity="0.5"/>
-            <line x1="84" y1="766" x2="1356" y2="766" stroke-opacity="0.3"/>
-            <line x1="60" y1="784" x2="1380" y2="784" stroke-opacity="0.16"/>
-          </g>
+          <rect x="0" y="0" width="1440" height="560" fill="url(#heroScrim)"/>
         </svg>
       </div>
 
       <div class="container hero-inner">
-        <!-- Upper Center Pediment Gap Emblem -->
-        <div class="pediment-emblem">
-          <div class="sirah-badge">
-            <span class="sirah-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16"/>
-              </svg>
-            </span>
-            <span class="sirah-divider" aria-hidden="true"></span>
-            <span class="sirah-label">THE INDIAN ADVOCATE SYSTEM</span>
+        <div class="hero-emblem-block">
+          <div class="sirah-emblem" aria-hidden="true">
+            <img
+              src="assets/sirah-logo.svg"
+              alt=""
+              width="68"
+              height="48"
+              class="sirah-logo-img"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+            />
+            <svg class="sirah-logo-fallback" viewBox="0 0 92 64" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 56 H48 A10 10 0 0 0 48 36 H40 A10 10 0 0 1 40 16 H52 C57 16 61 14.5 64.5 11 L70 5.5"/>
+                <path d="M60.5 5.5 H70 V15"/>
+              </g>
+            </svg>
           </div>
-          <span class="pediment-caption mono">DIFF. ENGINE v2.4 · CENTRAL &amp; STATE STATUTES</span>
+          <span class="sirah-brand-label">SIRAH DIGITALS</span>
+          <span class="hero-system-label">THE INDIAN ADVOCATE SYSTEM</span>
         </div>
 
-        <!-- Centered Monumental Hero Headline -->
         <h1 class="hero-title">
           Practice management built for Indian advocates,
           <span class="hero-title-muted">not adapted for them.</span>
@@ -309,693 +172,483 @@
           Cases, drafting, billing, and research — unified under one calm, document-first interface. Indian-format templates with verified citations from central and state statutes.
         </p>
 
-        <!-- Primary Pricing CTA Row -->
-        <div class="hero-cta-row">
-          <button type="button" class="btn-primary btn-lg" data-open-modal="getstarted" data-plan="Solo Advocate — ₹699/mo">
-            <span>Start at ₹699 / mo</span>
-            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-            </svg>
+        <div class="hero-actions">
+          <button type="button" class="btn-primary btn-lg" data-open-modal="trial">
+            Start Chamber Trial
           </button>
-          <button type="button" class="btn-outline btn-lg" data-open-modal="demo">
-            Book Live Demo
-          </button>
+          <a href="#drafting" class="btn-outline btn-lg" id="trySampleDraftBtn">
+            Try Sample Draft
+          </a>
         </div>
 
-        <div class="hero-meta-note mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Starts at ₹699/month + GST</span>
-          <span class="meta-sep">•</span>
-          <span>14-day chamber trial</span>
-          <span class="meta-sep">•</span>
-          <span>No card required</span>
-        </div>
-
-        <!-- Active Legal Drafting Workflow Strip -->
-        <div class="workflow-deck" id="workflowDeck">
-          <div class="workflow-deck-bar">
-            <div class="deck-bar-left">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span class="mono deck-status">ACTIVE DRAFTING WORKFLOW</span>
-              <span class="mono deck-sep">/</span>
-              <span class="mono deck-count">3 OPEN MATTERS</span>
-            </div>
-            <div class="deck-bar-right mono">
-              <span>HIGH COURT &amp; COMMERCIAL FORMATS</span>
-              <span class="deck-chip">BNSS · CrPC SYNC</span>
-            </div>
-          </div>
-
-          <div class="hero-cards-grid">
-            <!-- Card 1: Criminal Bail Application -->
-            <article class="interactive-card is-active" tabindex="0" role="button" data-draft-key="bail" aria-label="Open Criminal Bail Application — State vs. Ramesh Kumar">
-              <div class="card-top">
-                <span class="card-type mono">CRIMINAL BAIL APPLICATION</span>
-                <span class="card-pill mono">Sec 438 CrPC</span>
-              </div>
-              <h3 class="card-title">State vs. Ramesh Kumar</h3>
-              <p class="card-meta">High Court of Madras • Draft #2 (Anticipatory Bail)</p>
-
-              <div class="card-progress">
-                <div class="progress-track"><span style="width: 84%"></span></div>
-                <span class="mono progress-label">84% ready · BNSS §482 eq.</span>
-              </div>
-
-              <div class="card-expand">
-                <div class="citation-row">
-                  <span class="citation-k">Verified Citation</span>
-                  <span class="citation-v mono">AIR 2024 SC 1142</span>
-                </div>
-                <div class="card-actions">
-                  <span class="mini-action" data-action="edit" data-draft-key="bail">Edit Draft</span>
-                  <span class="mini-action" data-action="export" data-draft-key="bail">Export PDF</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 2: Civil Writ Petition -->
-            <article class="interactive-card" tabindex="0" role="button" data-draft-key="writ" aria-label="Open Civil Writ Petition — K. Srinivasan vs. State of Tamil Nadu">
-              <div class="card-top">
-                <span class="card-type mono">CIVIL WRIT PETITION</span>
-                <span class="card-pill mono">Article 226</span>
-              </div>
-              <h3 class="card-title">K. Srinivasan vs. State of Tamil Nadu</h3>
-              <p class="card-meta">Madras High Court • Division Bench</p>
-
-              <div class="card-progress">
-                <div class="progress-track"><span style="width: 68%"></span></div>
-                <span class="mono progress-label">68% ready · Aff. pending</span>
-              </div>
-
-              <div class="card-expand">
-                <div class="citation-row">
-                  <span class="citation-k">Verified Citation</span>
-                  <span class="citation-v mono">WP No. 14892 / 2026</span>
-                </div>
-                <div class="card-actions">
-                  <span class="mini-action" data-action="edit" data-draft-key="writ">Edit Draft</span>
-                  <span class="mini-action" data-action="export" data-draft-key="writ">Export PDF</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3: Notice of Motion -->
-            <article class="interactive-card" tabindex="0" role="button" data-draft-key="motion" aria-label="Open Notice of Motion — M/S Sterling Infra vs. Union of India">
-              <div class="card-top">
-                <span class="card-type mono">NOTICE OF MOTION</span>
-                <span class="card-pill mono">Interim Relief</span>
-              </div>
-              <h3 class="card-title">M/S Sterling Infra vs. Union of India</h3>
-              <p class="card-meta">Commercial Court No. 4</p>
-
-              <div class="card-progress">
-                <div class="progress-track"><span style="width: 92%"></span></div>
-                <span class="mono progress-label">92% ready · O.XXXIX R.1&amp;2</span>
-              </div>
-
-              <div class="card-expand">
-                <div class="citation-row">
-                  <span class="citation-k">Verified Citation</span>
-                  <span class="citation-v mono">Comm. Suit 304 / 2026</span>
-                </div>
-                <div class="card-actions">
-                  <span class="mini-action" data-action="edit" data-draft-key="motion">Edit Draft</span>
-                  <span class="mini-action" data-action="export" data-draft-key="motion">Export PDF</span>
-                </div>
-              </div>
-            </article>
-          </div>
+        <div class="hero-meta">
+          <p class="hero-micro mono">Starts at ₹699/month + GST • 14-day chamber trial • No card required</p>
+          <p class="hero-footnote">*No setup fee • Built by Sirah Digitals</p>
         </div>
       </div>
     </section>
 
-    <!-- Court Authority Strip -->
-    <section class="courts-strip" aria-label="Supported Indian courts and tribunals">
-      <div class="container courts-inner">
-        <span class="courts-label mono">FORMATTED FOR</span>
-        <div class="courts-list">
-          <span>Supreme Court of India</span>
-          <span class="sep">·</span>
-          <span>High Court of Madras</span>
-          <span class="sep">·</span>
-          <span>Bombay High Court</span>
-          <span class="sep">·</span>
-          <span>Delhi High Court</span>
-          <span class="sep">·</span>
-          <span>Karnataka High Court</span>
-          <span class="sep">·</span>
-          <span>NCLT &amp; Tribunals</span>
-          <span class="sep">·</span>
-          <span>Commercial Courts</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= DRAFTING STUDIO ========================= -->
-    <section class="section" id="drafting">
+    <!-- 02. Advocate Challenges (#challenges — Pain Validation) -->
+    <section class="section" id="challenges" aria-labelledby="challenges-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="section-eyebrow mono">01 / DRAFTING STUDIO</div>
-          <h2 class="section-title">Indian-format pleadings.<br/><span class="muted">Zero formatting fights.</span></h2>
-          <p class="section-desc">
-            Switch between CrPC and BNSS references, verify statutory citations inline, and export filing-ready margins for High Courts, Supreme Court, and District benches.
+        <div class="section-intro">
+          <p class="section-eyebrow mono">02 • ADVOCATE CHALLENGES</p>
+          <h2 class="section-title" id="challenges-heading">Generic global tools miss how Indian chambers work.</h2>
+          <p class="section-copy">
+            Foreign practice software is built around billable-hour timers and US/UK court rules. Indian chambers run on daily board movement, adjournments, and strict regional pleading formats.
           </p>
         </div>
 
-        <div class="studio-shell reveal">
-          <!-- Left Sidebar: Matter Selector & Workflow Controls -->
-          <aside class="studio-sidebar">
-            <div class="studio-sidebar-head mono">OPEN TEMPLATES &amp; DRAFTS</div>
-            <div class="template-list" role="tablist" aria-label="Legal draft templates">
-              <button type="button" class="template-item active" role="tab" aria-selected="true" data-template="bail">
-                <span class="t-row">
-                  <span class="t-title">Criminal Bail Application</span>
-                  <span class="t-tag mono">Sec 438</span>
-                </span>
-                <span class="t-sub">State vs. Ramesh Kumar</span>
-              </button>
-              <button type="button" class="template-item" role="tab" aria-selected="false" data-template="writ">
-                <span class="t-row">
-                  <span class="t-title">Civil Writ Petition</span>
-                  <span class="t-tag mono">Art. 226</span>
-                </span>
-                <span class="t-sub">K. Srinivasan vs. State of TN</span>
-              </button>
-              <button type="button" class="template-item" role="tab" aria-selected="false" data-template="motion">
-                <span class="t-row">
-                  <span class="t-title">Notice of Motion</span>
-                  <span class="t-tag mono">Interim</span>
-                </span>
-                <span class="t-sub">M/S Sterling Infra vs. UOI</span>
-              </button>
-              <button type="button" class="template-item" role="tab" aria-selected="false" data-template="notice">
-                <span class="t-row">
-                  <span class="t-title">Statutory Legal Notice</span>
-                  <span class="t-tag mono">Sec 138</span>
-                </span>
-                <span class="t-sub">NI Act, 1881 Demand Draft</span>
-              </button>
-            </div>
+        <div class="three-col-grid">
+          <article class="surface-card">
+            <span class="card-tag mono">CAUSELIST CHURN</span>
+            <h3 class="card-title">Daily board shifts, not static calendars</h3>
+            <p class="card-copy">Generic task lists break when item numbers move across courtrooms overnight. DifAi structures your day around tomorrow’s listed matters and courtroom briefs.</p>
+          </article>
 
-            <div class="studio-controls">
-              <div class="studio-sidebar-head mono">STATUTE MODE</div>
-              <div class="segmented" role="group" aria-label="Statute code preference">
-                <button type="button" class="seg-btn active" data-statute="both">CrPC + BNSS</button>
-                <button type="button" class="seg-btn" data-statute="legacy">Classic</button>
-              </div>
+          <article class="surface-card">
+            <span class="card-tag mono">ADJOURNMENTS</span>
+            <h3 class="card-title">Long matter lifecycles across dates</h3>
+            <p class="card-copy">Indian litigation spans months of interim orders, counter-affidavits, and adjourned dates. Keep every order sheet, next date, and clerk note in one continuous timeline.</p>
+          </article>
 
-              <div class="studio-sidebar-head mono" style="margin-top: 20px;">QUICK CLAUSE INSERT</div>
-              <div class="clause-chips">
-                <button type="button" class="clause-chip" data-clause="jurisdiction">+ Jurisdiction</button>
-                <button type="button" class="clause-chip" data-clause="limitation">+ Limitation</button>
-                <button type="button" class="clause-chip" data-clause="prayer">+ Interim Prayer</button>
-                <button type="button" class="clause-chip" data-clause="verification">+ Verification</button>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Right Pane: Live Pleading Document Sheet -->
-          <div class="studio-editor">
-            <div class="editor-toolbar">
-              <div class="editor-file mono">
-                <span class="file-indicator"></span>
-                <span id="editorFileName">bail_app_ramesh_kumar_v2.dif</span>
-              </div>
-              <div class="editor-actions">
-                <span class="verify-pill mono" id="citationBadge">✓ CITATIONS VERIFIED</span>
-                <button type="button" class="tool-btn mono" id="copyDraftBtn">Copy Text</button>
-                <button type="button" class="tool-btn tool-btn-white mono" id="exportPdfBtn">Export PDF</button>
-              </div>
-            </div>
-
-            <div class="pleading-sheet" id="pleadingSheet">
-              <div class="pleading-court" id="draftCourt">IN THE HIGH COURT OF JUDICATURE AT MADRAS</div>
-              <div class="pleading-jurisdiction mono" id="draftJurisdiction">(Criminal Original Jurisdiction)</div>
-              <div class="pleading-case-no mono" id="draftCaseNo">Crl. O.P. No. _____ of 2026</div>
-
-              <div class="pleading-parties">
-                <div class="party-col">
-                  <div class="party-name" id="draftPetitioner">Ramesh Kumar</div>
-                  <div class="party-role mono">… Petitioner / Accused</div>
-                </div>
-                <div class="party-vs mono">VERSUS</div>
-                <div class="party-col party-right">
-                  <div class="party-name" id="draftRespondent">State of Tamil Nadu</div>
-                  <div class="party-role mono">… Respondent</div>
-                </div>
-              </div>
-
-              <div class="pleading-heading" id="draftHeading">
-                APPLICATION FOR ANTICIPATORY BAIL UNDER SECTION 438 OF THE CODE OF CRIMINAL PROCEDURE, 1973
-                <span class="statute-eq" id="draftStatuteEq">(Corresponding to Section 482, BNSS 2023)</span>
-              </div>
-
-              <div class="pleading-body" id="draftBody">
-                <!-- Populated dynamically by app.js -->
-              </div>
-
-              <div class="pleading-inserted" id="insertedClauses" aria-live="polite"></div>
-
-              <div class="pleading-footer">
-                <div class="mono draft-place">Place: Chennai · Date: 22.12.2026</div>
-                <div class="draft-sig">
-                  <span class="sig-line"></span>
-                  <span class="mono">COUNSEL FOR THE PETITIONER</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="editor-status-bar mono">
-              <span id="draftCitationRef">REF: AIR 2024 SC 1142 · STATUTORY CHECK PASSED</span>
-              <span>FORMAT: A4 LEGAL · 1.5× SPACING · MARGINS 1.5″ L / 1″ R</span>
-            </div>
-          </div>
+          <article class="surface-card">
+            <span class="card-tag mono">INDIAN FORMATS</span>
+            <h3 class="card-title">Central, state, and High Court pleadings</h3>
+            <p class="card-copy">Stop reformatting margins, cause-titles, and CrPC/BNSS section citations from old Word files. Start directly with verified Indian court structures.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================= CASES & CAUSE LIST ========================= -->
-    <section class="section section-alt" id="cases">
+    <!-- 03. Connected Workspace (#workspace — System Unity) -->
+    <section class="section" id="workspace" aria-labelledby="workspace-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="section-eyebrow mono">02 / CASES &amp; CAUSE LIST</div>
-          <h2 class="section-title">Every brief, bench, and date<br/><span class="muted">on one quiet ledger.</span></h2>
-          <p class="section-desc">
-            Filter active matters across High Courts, Commercial Courts, and District benches. Click any row to inspect the brief summary, next stage, and counsel notes.
+        <div class="section-header-split">
+          <div>
+            <p class="section-eyebrow mono">03 • CONNECTED WORKSPACE</p>
+            <h2 class="section-title" id="workspace-heading">One calm, document-first chamber record.</h2>
+          </div>
+          <p class="section-copy">
+            No scattered folders, WhatsApp threads, or disconnected spreadsheets. Every matter links its pleadings, research, hearing dates, and billing together.
           </p>
         </div>
 
-        <div class="cases-board reveal">
-          <div class="cases-toolbar">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"/>
-                <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
-              </svg>
-              <input type="text" id="caseSearch" placeholder="Search case title, number, court, or section…" aria-label="Search matters" />
-            </div>
-            <div class="filter-pills" role="group" aria-label="Filter cases by forum">
-              <button type="button" class="filter-pill active" data-filter="all">All</button>
-              <button type="button" class="filter-pill" data-filter="High Court">High Court</button>
-              <button type="button" class="filter-pill" data-filter="Commercial">Commercial</button>
-              <button type="button" class="filter-pill" data-filter="Supreme Court">Supreme Court</button>
-            </div>
+        <div class="workspace-grid">
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">MATTER FILES</span>
+            <h3 class="card-title">Unified Case Ledger</h3>
+            <p class="card-copy">Store CNR numbers, vakalatnamas, annexures, and order history inside one clean matter index.</p>
+          </article>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">DRAFTING</span>
+            <h3 class="card-title">Structured Pleadings</h3>
+            <p class="card-copy">Draft bail applications, writ petitions, and notices of motion directly inside the matter file with clean version tracking.</p>
+          </article>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">RESEARCH</span>
+            <h3 class="card-title">Statute &amp; Precedent Links</h3>
+            <p class="card-copy">Keep cited Supreme Court, High Court, and statutory provisions attached beside the exact paragraph they support.</p>
+          </article>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">BILLING</span>
+            <h3 class="card-title">GST-Ready Fee Notes</h3>
+            <p class="card-copy">Track appearance fees, retainers, and chamber expenses with SAC 9982 invoicing ready for Indian practice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Drafting Showcase (#drafting — Proof) -->
+    <section class="section" id="drafting" aria-labelledby="drafting-heading">
+      <div class="container">
+        <div class="section-intro centered">
+          <p class="section-eyebrow mono">04 • INTERACTIVE DRAFTING SHOWCASE</p>
+          <h2 class="section-title" id="drafting-heading">Inspect Indian-format drafting in action.</h2>
+          <p class="section-copy">
+            Switch between pleadings, edit text inline, inspect verified citations, and preview a print-ready PDF export.
+          </p>
+        </div>
+
+        <div class="showcase-shell" id="showcaseShell" tabindex="-1">
+          <div class="showcase-tabs" role="tablist" aria-label="Legal draft templates">
+            <button
+              type="button"
+              role="tab"
+              id="tab-bail"
+              class="showcase-tab active"
+              aria-selected="true"
+              aria-controls="draftPanel"
+              data-template="bail"
+            >
+              Criminal Bail Application
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-writ"
+              class="showcase-tab"
+              aria-selected="false"
+              aria-controls="draftPanel"
+              data-template="writ"
+            >
+              Writ Petition
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-motion"
+              class="showcase-tab"
+              aria-selected="false"
+              aria-controls="draftPanel"
+              data-template="motion"
+            >
+              Notice of Motion
+            </button>
           </div>
 
-          <div class="cases-layout">
-            <div class="cases-table-wrap">
-              <table class="cases-table">
-                <thead>
-                  <tr>
-                    <th class="mono">DOCKET</th>
-                    <th class="mono">MATTER</th>
-                    <th class="mono">FORUM</th>
-                    <th class="mono">NEXT DATE</th>
-                    <th class="mono">STAGE</th>
-                  </tr>
-                </thead>
-                <tbody id="casesTableBody">
-                  <!-- Populated dynamically by app.js -->
-                </tbody>
-              </table>
+          <div class="showcase-grid" id="draftPanel" role="tabpanel" aria-labelledby="tab-bail">
+            <div class="doc-pane">
+              <div class="doc-meta-bar">
+                <div class="doc-tags" id="docTags"></div>
+                <span class="citation-pill mono" id="docCitationPill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="docCitationText">Verified: AIR 2024 SC 1142</span>
+                </span>
+              </div>
+
+              <div class="doc-paper">
+                <div class="doc-court-header" id="docCourtHeader"></div>
+                <div class="doc-case-no mono" id="docCaseNo"></div>
+                <div class="doc-parties" id="docParties"></div>
+                <h3 class="doc-subject" id="docSubject"></h3>
+
+                <div class="doc-body-view" id="docBodyView"></div>
+
+                <div class="doc-editor-wrap" id="docEditorWrap" hidden>
+                  <label for="docEditorTextarea" class="sr-only">Edit draft excerpt</label>
+                  <textarea id="docEditorTextarea" class="doc-editor" rows="9" spellcheck="true"></textarea>
+                  <div class="doc-editor-actions">
+                    <span class="editor-hint mono" id="editorWordCount">0 words</span>
+                    <div class="editor-btns">
+                      <button type="button" class="btn-text-sm" id="resetDraftBtn">Reset</button>
+                      <button type="button" class="btn-primary-xs" id="saveDraftBtn">Save Changes</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <aside class="case-inspector" id="caseInspector" aria-live="polite">
-              <!-- Populated dynamically by app.js -->
+            <aside class="status-pane" aria-label="Draft status and actions">
+              <div class="status-header">
+                <span class="status-label mono">DRAFT STATUS</span>
+                <div class="readiness-row">
+                  <span class="readiness-value" id="readinessValue">98%</span>
+                  <span class="readiness-word">Ready</span>
+                </div>
+                <div class="readiness-bar" role="progressbar" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100" id="readinessBar">
+                  <span class="readiness-fill" id="readinessFill" style="width: 98%;"></span>
+                </div>
+                <p class="status-subtext" id="statusSubtext">98% Ready • Auto-Drafting Complete</p>
+              </div>
+
+              <div class="status-divider"></div>
+
+              <dl class="status-details">
+                <div class="status-detail-row">
+                  <dt>Forum</dt>
+                  <dd id="metaForum">High Court</dd>
+                </div>
+                <div class="status-detail-row">
+                  <dt>Statute</dt>
+                  <dd id="metaStatute" class="mono">BNSS §482 / CrPC §438</dd>
+                </div>
+                <div class="status-detail-row">
+                  <dt>Citations</dt>
+                  <dd id="metaCitationCount">3 verified</dd>
+                </div>
+                <div class="status-detail-row">
+                  <dt>Last Edit</dt>
+                  <dd id="metaUpdated">Just now</dd>
+                </div>
+              </dl>
+
+              <div class="status-divider"></div>
+
+              <div class="status-actions">
+                <button type="button" class="action-btn action-btn-primary" id="editDraftBtn">
+                  Edit Draft
+                </button>
+                <button type="button" class="action-btn" id="viewCitationsBtn">
+                  View Citations
+                </button>
+                <button type="button" class="action-btn" id="exportPdfBtn">
+                  Export PDF
+                </button>
+              </div>
             </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========================= THE CHAMBER ========================= -->
-    <section class="section" id="chamber">
+    <!-- 05. Legal Workflow (#workflow — Speed to Filing) -->
+    <section class="section" id="workflow" aria-labelledby="workflow-heading">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="section-eyebrow mono">03 / THE CHAMBER</div>
-          <h2 class="section-title">Designed for the rhythm<br/><span class="muted">of an Indian chamber.</span></h2>
-          <p class="section-desc">
-            Whether you argue solo or lead a twelve-advocate chamber, DifAi keeps juniors, clerks, briefs, hearing alerts, and GST billing disciplined and private.
-          </p>
+        <div class="section-intro">
+          <p class="section-eyebrow mono">05 • LEGAL WORKFLOW</p>
+          <h2 class="section-title" id="workflow-heading">From matter intake to filing-ready draft in three steps.</h2>
         </div>
 
-        <div class="bento-grid reveal">
-          <!-- Feature 1 -->
-          <div class="bento-card bento-wide">
-            <div class="bento-index mono">01</div>
-            <h3 class="bento-title">Chamber Roles &amp; Redline Review</h3>
-            <p class="bento-desc">
-              Assign drafts to junior advocates, track revisions side-by-side before filing, and restrict sensitive client files to named counsel only.
-            </p>
-            <div class="bento-preview mono">
-              <div class="audit-row">
-                <span>ADV. K. MEENAKSHI</span>
-                <span class="audit-state">APPROVED DRAFT #2</span>
-                <span class="audit-time">14:12</span>
-              </div>
-              <div class="audit-row">
-                <span>JR. R. KARTHIK</span>
-                <span class="audit-state">ADDED ANNEXURE P-4</span>
-                <span class="audit-time">12:48</span>
-              </div>
-              <div class="audit-row">
-                <span>CHAMBER CLERK</span>
-                <span class="audit-state">FILED C.R.L. INDEX</span>
-                <span class="audit-time">09:30</span>
-              </div>
-            </div>
-          </div>
+        <div class="three-col-grid">
+          <article class="surface-card">
+            <span class="step-num mono">01</span>
+            <h3 class="card-title">Select Template</h3>
+            <p class="card-copy">Choose an Indian-format pleading—Criminal Bail Application, Writ Petition, Notice of Motion, or Civil Plaint—pre-structured for your forum.</p>
+          </article>
 
-          <!-- Feature 2 -->
-          <div class="bento-card">
-            <div class="bento-index mono">02</div>
-            <h3 class="bento-title">Cause-List &amp; Board Alerts</h3>
-            <p class="bento-desc">
-              Morning digest of listed items, court hall numbers, and limitation deadlines — calibrated to avoid last-minute adjournments.
-            </p>
-            <div class="mini-metric">
-              <span class="metric-num mono">08:00</span>
-              <span class="metric-lbl mono">DAILY BRIEFING · IST</span>
-            </div>
-          </div>
+          <article class="surface-card">
+            <span class="step-num mono">02</span>
+            <h3 class="card-title">Verify Citations</h3>
+            <p class="card-copy">Review central and state statutory mappings (including CrPC/BNSS and IPC/BNS) alongside verified precedent summaries before signing off.</p>
+          </article>
 
-          <!-- Feature 3 -->
-          <div class="bento-card">
-            <div class="bento-index mono">03</div>
-            <h3 class="bento-title">GST-Ready Fee Ledger</h3>
-            <p class="bento-desc">
-              Log conference fees, appearances, and drafting retainers. Issue crisp SAC-coded monochrome invoices with automatic RCM reminders.
-            </p>
-            <div class="mini-metric">
-              <span class="metric-num mono">SAC 9982</span>
-              <span class="metric-lbl mono">LEGAL SERVICES · GST READY</span>
-            </div>
-          </div>
-
-          <!-- Feature 4 -->
-          <div class="bento-card bento-wide">
-            <div class="bento-index mono">04</div>
-            <h3 class="bento-title">Zero-Noise Vault &amp; Indian Data Residency</h3>
-            <p class="bento-desc">
-              Privileged attorney-client material stays encrypted at rest and hosted strictly within Indian infrastructure. Export your entire chamber archive anytime in open PDF &amp; DOCX formats.
-            </p>
-            <div class="vault-specs mono">
-              <span>AES-256 AT REST</span>
-              <span>TLS 1.3 TRANSIT</span>
-              <span>MUMBAI REGION</span>
-              <span>ZERO AI TRAINING ON BRIEFS</span>
-            </div>
-          </div>
+          <article class="surface-card">
+            <span class="step-num mono">03</span>
+            <h3 class="card-title">Export &amp; Track</h3>
+            <p class="card-copy">Export clean PDFs formatted with court margins, then track hearing dates, orders, and fee notes inside the same matter record.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================= PRICING ========================= -->
-    <section class="section section-alt" id="pricing">
+    <!-- 06. Trust & Reliability (#trust — Risk Reduction) -->
+    <section class="section" id="trust" aria-labelledby="trust-heading">
       <div class="container">
-        <div class="section-head center reveal">
-          <div class="section-eyebrow mono">04 / PRICING</div>
-          <h2 class="section-title">Straightforward pricing.<br/><span class="muted">No per-draft tolls.</span></h2>
-          <p class="section-desc">
-            Every plan includes Indian-format court templates, citation verification, and GST invoicing. Cancel or upgrade between court terms anytime.
-          </p>
-
-          <div class="billing-toggle" role="group" aria-label="Billing interval">
-            <button type="button" class="bill-btn active" data-billing="monthly">Monthly</button>
-            <button type="button" class="bill-btn" data-billing="annual">Annual <span class="save-tag mono">2 MO FREE</span></button>
+        <div class="section-header-split">
+          <div>
+            <p class="section-eyebrow mono">06 • TRUST &amp; RELIABILITY</p>
+            <h2 class="section-title" id="trust-heading">Built for accuracy, auditability, and chamber confidentiality.</h2>
           </div>
+          <p class="section-copy">
+            Every draft leaves you in full control—no unverified hallucinations, no opaque black boxes.
+          </p>
         </div>
 
-        <div class="pricing-grid reveal">
-          <!-- Tier 1: Solo Advocate -->
-          <article class="price-card price-featured">
-            <div class="price-badge mono">MOST CHOSEN · STARTER</div>
-            <div class="price-tier">Solo Advocate</div>
-            <p class="price-desc">For independent practitioners building a calm, disciplined practice.</p>
-            <div class="price-amount">
-              <span class="currency">₹</span>
-              <span class="amount" data-monthly="699" data-annual="582">699</span>
-              <span class="period mono">/ month + GST</span>
-            </div>
-            <div class="price-note mono" data-annual-note="Billed ₹6,990 / year + GST">Billed monthly · No lock-in</div>
-            <button type="button" class="btn-primary btn-full" data-open-modal="getstarted" data-plan="Solo Advocate — ₹699/mo + GST">Start 14-day Trial</button>
-            <ul class="price-features">
-              <li>Up to 150 active cases &amp; cause-list tracker</li>
-              <li>Unlimited Indian-format drafting &amp; PDF export</li>
-              <li>CrPC ↔ BNSS cross-referenced templates</li>
-              <li>Inline statute &amp; citation verification</li>
-              <li>10 GB encrypted brief vault</li>
-            </ul>
+        <div class="workspace-grid">
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">VERIFICATION</span>
+            <h3 class="card-title">Central &amp; State Statute Checks</h3>
+            <p class="card-copy">Cross-check section numbers across central enactments and state amendments with clear parallel references.</p>
           </article>
-
-          <!-- Tier 2: Chamber Pro -->
-          <article class="price-card">
-            <div class="price-tier">The Chamber</div>
-            <p class="price-desc">For senior advocates working with juniors, associates, and clerks.</p>
-            <div class="price-amount">
-              <span class="currency">₹</span>
-              <span class="amount" data-monthly="1,899" data-annual="1,582">1,899</span>
-              <span class="period mono">/ month + GST</span>
-            </div>
-            <div class="price-note mono" data-annual-note="Billed ₹18,990 / year + GST">Up to 6 chamber seats included</div>
-            <button type="button" class="btn-outline btn-full" data-open-modal="getstarted" data-plan="The Chamber — ₹1,899/mo + GST">Choose Chamber</button>
-            <ul class="price-features">
-              <li>Unlimited active cases across all courts</li>
-              <li>Redline review &amp; associate approval queue</li>
-              <li>Shared morning board &amp; clerk filing logs</li>
-              <li>Client fee ledger &amp; GST invoices</li>
-              <li>100 GB encrypted chamber vault</li>
-            </ul>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">AUDITABILITY</span>
+            <h3 class="card-title">Traceable Citation Drawer</h3>
+            <p class="card-copy">Inspect reporter citations, bench details, and concise ratio decidendi before relying on any authority in court.</p>
           </article>
-
-          <!-- Tier 3: Senior Counsel & Firms -->
-          <article class="price-card">
-            <div class="price-tier">Law Firm &amp; Counsel</div>
-            <p class="price-desc">For multi-city litigation teams and boutique dispute practices.</p>
-            <div class="price-amount">
-              <span class="currency">₹</span>
-              <span class="amount" data-monthly="4,999" data-annual="4,165">4,999</span>
-              <span class="period mono">/ month + GST</span>
-            </div>
-            <div class="price-note mono" data-annual-note="Billed ₹49,990 / year + GST">Up to 25 seats · Dedicated onboarding</div>
-            <button type="button" class="btn-outline btn-full" data-open-modal="demo" data-plan="Law Firm & Counsel">Book Live Demo</button>
-            <ul class="price-features">
-              <li>Everything in The Chamber</li>
-              <li>Custom letterhead &amp; court margin presets</li>
-              <li>Granular matter-level access permissions</li>
-              <li>Dedicated data migration from folders/Excel</li>
-              <li>Priority phone &amp; WhatsApp chamber support</li>
-            </ul>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">PRIVACY</span>
+            <h3 class="card-title">Chamber-Scoped Access</h3>
+            <p class="card-copy">Client briefs, annexures, and fee ledgers stay strictly isolated within your chamber workspace with role-based permissions.</p>
+          </article>
+          <article class="workspace-item">
+            <span class="workspace-kicker mono">ERGONOMICS</span>
+            <h3 class="card-title">Document-First Calm</h3>
+            <p class="card-copy">Matte monochrome typography reduces visual fatigue during late-evening brief preparation and morning cause-list reviews.</p>
           </article>
         </div>
-
-        <p class="pricing-footnote mono reveal">
-          All prices exclusive of 18% GST · Valid tax invoice issued under Sirah Digitals · Bar &amp; law-student concessions available on request.
-        </p>
       </div>
     </section>
 
-    <!-- ========================= FAQ ========================= -->
-    <section class="section" id="faq">
+    <!-- 07. Pricing (#pricing — Transparent Entry) -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-intro centered">
+          <p class="section-eyebrow mono">07 • PRICING</p>
+          <h2 class="section-title" id="pricing-heading">One transparent chamber plan.</h2>
+          <p class="section-copy">Start with a 14-day chamber trial. No setup fee, no card required.</p>
+        </div>
+
+        <article class="pricing-single-card">
+          <div class="pricing-single-top">
+            <div>
+              <span class="card-tag mono">CHAMBER PLAN</span>
+              <h3 class="pricing-single-title">DifAi Complete Workspace</h3>
+              <p class="pricing-single-desc">Everything an Indian advocate or chamber needs for cases, drafting, citations, and GST billing.</p>
+            </div>
+            <div class="pricing-single-price">
+              <span class="price-currency">₹</span>
+              <span class="price-amount">699</span>
+              <span class="price-period">/ month + GST</span>
+            </div>
+          </div>
+
+          <ul class="pricing-single-features">
+            <li>Unlimited Indian-format pleading templates</li>
+            <li>Verified central &amp; state statute references</li>
+            <li>Unified matter ledger &amp; hearing date tracking</li>
+            <li>GST-ready fee notes (SAC 9982)</li>
+            <li>Clean PDF export with court-ready margins</li>
+            <li>14-day chamber trial • No setup fee</li>
+          </ul>
+
+          <div class="pricing-single-actions">
+            <button type="button" class="btn-primary btn-lg" data-open-modal="trial">
+              Start Chamber Trial
+            </button>
+            <span class="pricing-note mono">*No setup fee • Built by Sirah Digitals</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08. FAQ & Final CTA (#faq — Close Objections) -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-container">
-        <div class="section-head reveal">
-          <div class="section-eyebrow mono">05 / FAQ</div>
-          <h2 class="section-title">Questions from<br/><span class="muted">the bar.</span></h2>
+        <div class="section-intro centered">
+          <p class="section-eyebrow mono">08 • FAQ</p>
+          <h2 class="section-title" id="faq-heading">Questions advocates ask before starting.</h2>
         </div>
 
-        <div class="faq-list reveal" id="faqList">
+        <div class="faq-list" id="faqList">
           <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
+            <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Does DifAi support both CrPC/IPC and the new BNSS/BNS sections?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Yes. Every criminal pleading template includes side-by-side mapping between CrPC, IPC, and IEA and their corresponding BNSS, BNS, and BSA sections — ideal for matters spanning transitional filing periods across High Courts and Trial Courts.</p>
+            <div class="faq-content" hidden>
+              <p>Yes. Templates carry parallel statutory references for CrPC and BNSS, IPC and BNS, and Evidence Act to BSA so ongoing matters and fresh filings remain accurate.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Are client briefs ever used to train AI models?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I verify citations before filing in court?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Never. Privileged client documents, vakalatnamas, annexures, and private notes remain isolated inside your chamber's encrypted vault hosted on Indian servers. We do not train shared models on customer files.</p>
+            <div class="faq-content" hidden>
+              <p>Open the Citations drawer inside any draft to inspect the reporter reference, court, and ratio decidendi, and copy the citation directly into your pleading or note.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Can I export pleadings formatted for Madras, Bombay, Delhi, or Supreme Court filing?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is included in the 14-day chamber trial?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Yes. Templates follow standard Indian filing conventions — cause titles, index sheets, synopsis, list of dates, verification clauses, 1.5× line spacing, and court-ready binding margins — exportable to clean PDF and editable DOCX.</p>
+            <div class="faq-content" hidden>
+              <p>Full access to matter management, Indian-format drafting, citation verification, and PDF export—with no credit card required upfront and zero setup fee.</p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>How does the ₹699/month pricing work? Are there hidden fees?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do you issue GST invoices for the ₹699/month subscription?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              <p>Solo Advocate starts at ₹699/month + 18% GST with no per-draft surcharges or lock-in contracts. You can start with a 14-day full chamber trial without entering card details and receive a compliant GST invoice every billing cycle.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Can my junior advocates and chamber clerk collaborate on the same case?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>Yes. On The Chamber plan, assign roles for Senior Counsel, Associates, and Clerks. Clerks can update filing numbers and annexure lists without seeing confidential fee ledgers or restricted client drafts.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>What happens to my files if I decide to stop using DifAi?</span>
-              <span class="faq-icon" aria-hidden="true"></span>
-            </button>
-            <div class="faq-answer">
-              <p>You retain full ownership of every document, docket log, and invoice. One-click chamber archive exports all briefs in standard PDF/DOCX/CSV formats at any time — zero proprietary lock-in.</p>
+            <div class="faq-content" hidden>
+              <p>Yes. Every billing cycle generates a GST-compliant tax invoice from Sirah Digitals, including your chamber GSTIN if provided.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ========================= FINAL CTA ========================= -->
-    <section class="final-cta">
-      <div class="container final-cta-inner reveal">
-        <div class="final-cta-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 2L4 8.2V21.5C4 31.6 10.9 39.2 20 42C29.1 39.2 36 31.6 36 21.5V8.2L20 2Z" stroke="rgba(255,255,255,0.6)" stroke-width="1.5" fill="#0F0F0F"/>
-            <path d="M20 5.4L7.2 10.4V21.4C7.2 29.6 12.6 36 20 38.6C27.4 36 32.8 29.6 32.8 21.4V10.4L20 5.4Z" stroke="rgba(255,255,255,0.24)" stroke-width="0.9"/>
-            <path d="M13 13.5H19.4C24.5 13.5 27.6 16.5 27.6 21.5C27.6 26.5 24.5 29.5 19.4 29.5H13V13.5ZM16.2 16.3V26.7H19.1C22.4 26.7 24.3 24.8 24.3 21.5C24.3 18.2 22.4 16.3 19.1 16.3H16.2Z" fill="#FFFFFF"/>
-            <path d="M27.8 9.2L28.6 11.4L30.8 10.6L30 12.8L32.2 13.6L30 14.4L30.8 16.6L28.6 15.8L27.8 18L27 15.8L24.8 16.6L25.6 14.4L23.4 13.6L25.6 12.8L24.8 10.6L27 11.4L27.8 9.2Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.6"/>
-          </svg>
-        </div>
-        <h2 class="final-cta-title">Calm precision for every hearing.</h2>
-        <p class="final-cta-sub">Begin your chamber workspace in under two minutes — built exclusively for Indian legal practice.</p>
-        <div class="hero-cta-row" style="justify-content: center;">
-          <button type="button" class="btn-primary btn-lg" data-open-modal="getstarted" data-plan="Solo Advocate — ₹699/mo + GST">
-            <span>Start at ₹699 / mo</span>
-            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-            </svg>
+        <!-- Final CTA Bar -->
+        <div class="final-cta-bar">
+          <div>
+            <h3 class="final-cta-title">Ready for a calmer chamber workflow?</h3>
+            <p class="final-cta-sub mono">Starts at ₹699/month + GST • 14-day chamber trial • No card required</p>
+          </div>
+          <button type="button" class="btn-primary btn-lg" data-open-modal="trial">
+            Start Chamber Trial
           </button>
-          <button type="button" class="btn-outline btn-lg" data-open-modal="demo">Book Live Demo</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========================= FOOTER ========================= -->
+  <!-- Minimal Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand-col">
-        <a href="#home" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 2L4 8.2V21.5C4 31.6 10.9 39.2 20 42C29.1 39.2 36 31.6 36 21.5V8.2L20 2Z" stroke="currentColor" stroke-width="1.6" fill="#0F0F0F"/>
-              <path d="M20 5.4L7.2 10.4V21.4C7.2 29.6 12.6 36 20 38.6C27.4 36 32.8 29.6 32.8 21.4V10.4L20 5.4Z" stroke="rgba(255,255,255,0.28)" stroke-width="0.9"/>
-              <path d="M13 13.5H19.4C24.5 13.5 27.6 16.5 27.6 21.5C27.6 26.5 24.5 29.5 19.4 29.5H13V13.5ZM16.2 16.3V26.7H19.1C22.4 26.7 24.3 24.8 24.3 21.5C24.3 18.2 22.4 16.3 19.1 16.3H16.2Z" fill="currentColor"/>
-              <path d="M27.8 9.2L28.6 11.4L30.8 10.6L30 12.8L32.2 13.6L30 14.4L30.8 16.6L28.6 15.8L27.8 18L27 15.8L24.8 16.6L25.6 14.4L23.4 13.6L25.6 12.8L24.8 10.6L27 11.4L27.8 9.2Z" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="0.6"/>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">DifAi</span>
-            <span class="brand-sub">A PRODUCT BY SIRAH DIGITALS</span>
-          </span>
-        </a>
-        <p class="footer-tagline">Practice management &amp; document-first drafting engineered for advocates practising before Indian courts.</p>
-      </div>
-
-      <div class="footer-links">
-        <div class="footer-col">
-          <div class="footer-col-title mono">PRODUCT</div>
-          <a href="#drafting">Drafting Studio</a>
-          <a href="#cases">Cases &amp; Cause List</a>
-          <a href="#chamber">The Chamber</a>
-          <a href="#pricing">Pricing</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title mono">ACCESS</div>
-          <button type="button" data-open-modal="signin">Sign in</button>
-          <button type="button" data-open-modal="getstarted">Get Started</button>
-          <button type="button" data-open-modal="demo">Book Live Demo</button>
-          <a href="#faq">FAQ</a>
-        </div>
-        <div class="footer-col">
-          <div class="footer-col-title mono">ASSURANCE</div>
-          <span class="footer-static">Indian Data Residency</span>
-          <span class="footer-static">Encrypted Brief Vault</span>
-          <span class="footer-static">GST Invoicing (SAC 9982)</span>
-          <span class="footer-static">Chennai · India</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <span class="mono">© 2026 Sirah Digitals. All rights reserved.</span>
-      <span class="footer-note">DifAi assists licensed advocates with drafting &amp; practice workflows and does not constitute legal advice.</span>
+      <p class="footer-copy mono">© 2026 DIFAI • POWERED BY SIRAH DIGITALS</p>
+      <p class="footer-credit">Crafted for Indian Advocates by Sirah Digitals</p>
     </div>
   </footer>
 
-  <!-- ========================= MODAL SYSTEM ========================= -->
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
-      <div class="modal-eyebrow mono" id="modalEyebrow">DIFAI CHAMBER</div>
-      <h3 class="modal-title" id="modalTitle">Get Started</h3>
-      <p class="modal-sub" id="modalSub">Launch your 14-day chamber workspace.</p>
+  <!-- Inline Citation Drawer -->
+  <div class="drawer-backdrop" id="citationBackdrop" hidden>
+    <aside class="citation-drawer" id="citationDrawer" role="dialog" aria-modal="true" aria-labelledby="citationDrawerTitle">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-eyebrow mono">VERIFIED AUTHORITIES</p>
+          <h3 class="drawer-title" id="citationDrawerTitle">Citations &amp; Statutes</h3>
+        </div>
+        <button type="button" class="icon-close" id="closeCitationDrawer" aria-label="Close citations drawer">×</button>
+      </div>
+      <div class="drawer-body" id="citationDrawerBody"></div>
+    </aside>
+  </div>
 
-      <form class="modal-form" id="modalForm">
-        <div class="field-group" id="nameField">
-          <label for="inputName" class="mono">FULL NAME</label>
-          <input type="text" id="inputName" placeholder="Adv. Ramesh Narayanan" autocomplete="name" />
+  <!-- Export PDF Preview Modal -->
+  <div class="modal-backdrop" id="pdfBackdrop" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow mono">EXPORT PREVIEW</p>
+          <h3 class="modal-title" id="pdfModalTitle">Document Print Preview</h3>
         </div>
-        <div class="field-group">
-          <label for="inputEmail" class="mono">WORK / CHAMBER EMAIL</label>
-          <input type="email" id="inputEmail" required placeholder="counsel@chamber.in" autocomplete="email" />
-        </div>
-        <div class="field-group" id="courtField">
-          <label for="inputCourt" class="mono">PRIMARY COURT / BAR</label>
-          <select id="inputCourt">
-            <option>High Court of Madras</option>
-            <option>Supreme Court of India</option>
-            <option>Bombay High Court</option>
-            <option>Delhi High Court</option>
-            <option>High Court of Karnataka</option>
-            <option>Calcutta High Court</option>
-            <option>District / Commercial Court</option>
-          </select>
-        </div>
-        <div class="field-group" id="passwordField" hidden>
-          <label for="inputPassword" class="mono">PASSWORD</label>
-          <input type="password" id="inputPassword" placeholder="••••••••" autocomplete="current-password" />
-        </div>
-        <div class="field-group" id="planField">
-          <label for="inputPlan" class="mono">SELECTED PLAN</label>
-          <input type="text" id="inputPlan" readonly value="Solo Advocate — ₹699/mo + GST" />
-        </div>
-        <button type="submit" class="btn-primary btn-full" id="modalSubmit">Create Chamber Account</button>
-      </form>
-
-      <div class="modal-success" id="modalSuccess" hidden>
-        <div class="success-icon">✓</div>
-        <h4 id="successHeading">Request confirmed.</h4>
-        <p id="successMessage">We have prepared your DifAi onboarding link.</p>
-        <button type="button" class="btn-outline btn-full" id="modalDoneBtn">Back to DifAi</button>
+        <button type="button" class="icon-close" id="closePdfModal" aria-label="Close PDF preview">×</button>
+      </div>
+      <div class="pdf-preview-sheet" id="pdfPreviewSheet"></div>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-outline" id="downloadDraftTxtBtn">Download .txt</button>
+        <button type="button" class="btn-primary" id="printPdfBtn">Print / Save as PDF</button>
       </div>
     </div>
   </div>
 
-  <!-- Minimal Toast Notification -->
-  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+  <!-- Chamber Trial / Sign-in Modal -->
+  <div class="modal-backdrop" id="authBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow mono" id="authModalEyebrow">CHAMBER TRIAL</p>
+          <h3 class="modal-title" id="authModalTitle">Start Chamber Trial</h3>
+        </div>
+        <button type="button" class="icon-close" id="closeAuthModal" aria-label="Close dialog">×</button>
+      </div>
+      <p class="modal-sub" id="authModalSub">14-day chamber trial • ₹699/month + GST after trial • No card required.</p>
+
+      <form class="modal-form" id="authForm">
+        <div class="field-group" id="nameFieldGroup">
+          <label for="advocateName">Advocate / Chamber Name</label>
+          <input type="text" id="advocateName" name="name" placeholder="Adv. R. Narayanan" autocomplete="name" />
+        </div>
+        <div class="field-group">
+          <label for="advocateEmail">Email Address</label>
+          <input type="email" id="advocateEmail" name="email" placeholder="advocate@chamber.in" required autocomplete="email" />
+        </div>
+        <div class="field-group" id="courtFieldGroup">
+          <label for="primaryForum">Primary Court / Forum</label>
+          <select id="primaryForum" name="forum">
+            <option value="Supreme Court of India">Supreme Court of India</option>
+            <option value="High Court" selected>State High Court</option>
+            <option value="District & Sessions Court">District &amp; Sessions Court</option>
+            <option value="NCLT / Tribunals">NCLT / Tribunals</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary btn-full" id="authSubmitBtn">Start 14-Day Trial</button>
+      </form>
+
+      <div class="modal-success" id="authSuccess" hidden>
+        <p class="success-title" id="authSuccessTitle">Chamber trial ready.</p>
+        <p class="success-copy" id="authSuccessCopy">Check your email to enter your DifAi workspace.</p>
+        <button type="button" class="btn-outline btn-full" id="authDoneBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
 </body>
