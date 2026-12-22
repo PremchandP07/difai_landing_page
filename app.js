@@ -305,7 +305,7 @@
       btn.setAttribute('aria-selected', String(isMatch));
     });
 
-    document.querySelectorAll('.interactive-card').forEach(card => {
+    document.querySelectorAll('.doc-card').forEach(card => {
       card.classList.toggle('is-active', card.dataset.draftKey === key);
     });
 
@@ -353,32 +353,57 @@
     });
   });
 
-  /* Hero Interactive Cards -> Sync & Jump to Drafting Studio */
-  document.querySelectorAll('.interactive-card').forEach(card => {
-    const activateCard = (event) => {
+  /* Hero Floating Case Cards & Drafting Assistant Tooltip Actions */
+  document.querySelectorAll('.doc-card').forEach(card => {
+    card.addEventListener('click', () => {
       const key = card.dataset.draftKey;
-      const actionEl = event.target.closest('.mini-action');
       renderDraft(key);
-
-      if (actionEl) {
-        event.stopPropagation();
-        if (actionEl.dataset.action === 'export') {
-          showToast('PREPARING FILING-READY PDF…');
-          setTimeout(() => window.print(), 350);
-          return;
-        }
-        document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
-        showToast('OPENED IN DRAFTING STUDIO');
+      // On touch/narrow screens toggle Drafting Assistant for Bail card
+      if (card.classList.contains('doc-card-bail') && window.innerWidth < 1180) {
+        card.closest('.slot-top-left')?.classList.toggle('is-open');
+        return;
       }
-    };
+      document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
+      showToast('OPENED IN DRAFTING STUDIO');
+    });
 
-    card.addEventListener('click', activateCard);
     card.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         renderDraft(card.dataset.draftKey);
         document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
       }
+    });
+  });
+
+  document.querySelectorAll('[data-card-action]').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const action = btn.dataset.cardAction;
+      const key = btn.dataset.draftKey || 'bail';
+      renderDraft(key);
+
+      if (action === 'export') {
+        showToast('PREPARING FILING-READY PDF…');
+        setTimeout(() => window.print(), 320);
+        return;
+      }
+      if (action === 'citations') {
+        document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
+        const badge = document.getElementById('citationBadge');
+        if (badge) {
+          badge.style.background = '#FFFFFF';
+          badge.style.color = '#0A0A0A';
+          setTimeout(() => {
+            badge.style.background = '';
+            badge.style.color = '';
+          }, 1600);
+        }
+        showToast('VERIFIED: AIR 2024 SC · BNSS §482 SYNCED');
+        return;
+      }
+      document.getElementById('drafting')?.scrollIntoView({ behavior: 'smooth' });
+      showToast('OPENED SEC 438 CrPC DRAFT IN STUDIO');
     });
   });
 
